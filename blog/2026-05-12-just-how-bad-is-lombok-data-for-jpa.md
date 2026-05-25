@@ -16,7 +16,7 @@ But theory is easy to ignore. Log output is not.
 
 So I did what any reasonable developer does before writing a blog post: I blew things up on purpose. Every disaster below was reproduced against a real PostgreSQL database in a dedicated PoC project. Full stack traces, SQL logs, and endpoint code are in the [REPORT.md](https://github.com/vulinh64/lombok-disaster/blob/main/REPORT.md). This article covers only what happened and why.
 
-The defendant is Lombok's `@Data`. The crimes are numerous. The judge is a `StackOverflowError. The trial will be fair and extensive.
+The defendant is Lombok's `@Data`. The crimes are numerous. The judge is a `StackOverflowError`. The trial will be fair and extensive.
 
 ## The Setup
 
