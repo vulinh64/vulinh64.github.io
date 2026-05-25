@@ -16,13 +16,7 @@ But theory is easy to ignore. Log output is not.
 
 So I did what any reasonable developer does before writing a blog post: I blew things up on purpose. Every disaster below was reproduced against a real PostgreSQL database in a dedicated PoC project. Full stack traces, SQL logs, and endpoint code are in the [REPORT.md](https://github.com/vulinh64/lombok-disaster/blob/main/REPORT.md). This article covers only what happened and why.
 
-:::note[A note on the research process]
-
-At one point during the investigation, Anthropic's AI assistant forcefully terminated my chat session. The likely culprit was a `StackOverflowError` or `OutOfMemoryError` triggered while analysing the stack traces, as Anthropic apparently saw this as self-sabotage in progress and pulled the plug before the AI could take the blame. I like to think it was an act of corporate self-preservation. Either way, I took it as a sign that we were on to something. If the stack traces can overflow an AI session, they can certainly overflow yours.
-
-:::
-
-The defendant is Lombok's `@Data`. The crimes are numerous. The judge is a `StackOverflowError` (and perhaps, `OutOfMemoryError` if those bad practices are to be on production).
+The defendant is Lombok's `@Data`. The crimes are numerous. The judge is a `StackOverflowError. The trial will be fair and extensive.
 
 ## The Setup
 
@@ -258,12 +252,6 @@ Same idea as Disaster 3, different entry point.
 
 This fires on any string operation: concatenation, `log.debug("{}", user)`, debugger watch expressions, REST response rendering. No Hibernate, no database required. Just two bidirectional entities and one stray string operation.
 
-:::note
-
-The PoC runs with `-Xss256k`, a deliberately tiny stack, so the recursion hits `StackOverflowError` fast and the stack trace stays manageable. In real production with a default 512k–1MB stack, the cycle runs far longer before crashing. The stack trace gets proportionally more glorious. And the `StringBuilder` allocations have even more time to pile up, making `OutOfMemoryError` an increasingly realistic outcome instead.
-
-:::
-
 Here is the stack trace:
 
 <details>
@@ -284,20 +272,6 @@ java.lang.StackOverflowError: null
 ```
 
 </details>
-
-Also, another nightmare you may pay attention to:
-
-:::danger[SIMPLE MISTAKE THAT MAY CRASH YOUR APP]
-
-Notice `StringBuilder.append` and `AbstractCollection.toString` in the stack trace. Each recursive call allocates its own `StringBuilder`, and none of them get released until the recursion unwinds. It never unwinds. The allocations just keep stacking.
-
-With a large enough collection and a generous JVM stack size, the heap runs out before the stack does. `StackOverflowError` becomes `OutOfMemoryError`.
-
-That's the worse outcome. A `StackOverflowError` is at least loud: one dead thread, clear stack trace, obvious culprit. An `OutOfMemoryError` takes the whole JVM with it. GC thrashes. Every thread slows down. The app dies gradually. The heap dump is full of `String` and `StringBuilder` objects with no obvious owner. The log line that started it may never appear at all, because SLF4J already swallowed it. The whole thing looks like a memory leak.
-
-All from a single `log.debug` on an entity. Good luck in production.
-
-:::
 
 ### Disaster 8: The LOB Bomb
 
