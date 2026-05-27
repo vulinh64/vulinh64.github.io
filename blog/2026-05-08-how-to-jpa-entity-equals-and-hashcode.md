@@ -20,7 +20,7 @@ Go read [this article](https://jpa-buddy.com/blog/hopefully-the-final-article-ab
 
 ### If you want a more in-depth approach?
 
-* Copy and paste everything from [this class](https://github.com/vulinh64/spring-base-commons/blob/main/src/main/java/com/vulinh/data/base/AbstractEntity.java) and [this class](https://github.com/vulinh64/spring-base-commons/blob/main/src/main/java/com/vulinh/utils/JpaEntityUtils.java);
+* Copy and paste everything from [this class](https://github.com/vulinh64/spring-base-commons/blob/main/src/main/java/com/vulinh/data/base/AbstractEntity.java) and [this class](https://github.com/vulinh64/spring-base-commons/blob/main/src/main/java/com/vulinh/data/base/JpaIdentifiable.java);
 
 * Then let your JPA entities extend it (and perhaps override the `getIdType()` to return `IdType.CONCRETE` if any of your JPA entities has preset ID value).
 
@@ -314,7 +314,7 @@ You've already seen the spoiler. It's bullet #2 from the [TL;DR](#tldr). Grab th
 
  * [`AbstractEntity` on GitHub](https://github.com/vulinh64/spring-base-commons/blob/main/src/main/java/com/vulinh/data/base/AbstractEntity.java);
 
- * and [`JpaEntityUtils` on GitHub](https://github.com/vulinh64/spring-base-commons/blob/main/src/main/java/com/vulinh/utils/JpaEntityUtils.java);
+ * and [`JpaEntityUtils` on GitHub](https://github.com/vulinh64/spring-base-commons/blob/main/src/main/java/com/vulinh/data/base/JpaIdentifiable.java);
 
  * Drop it into your project, have your entities extend it, and go enjoy a coffee.
 
