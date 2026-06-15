@@ -273,3 +273,9 @@ details a {
 details a:hover {
     text-decoration: underline;
 }
+
+hr {
+    background: var(--ifm-toc-border-color);
+    height: 0.1em;
+    margin: 2em 0;
+}
