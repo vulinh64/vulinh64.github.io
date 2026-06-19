@@ -276,6 +276,5 @@ details a:hover {
 
 hr {
     background: var(--ifm-toc-border-color);
-    height: 0.1em;
-    margin: 2em 0;
+    margin: 2.5em 0;
 }
