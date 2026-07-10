@@ -84,7 +84,7 @@ There's requirement definition. There's testing (a lot of testing). There's code
 
 ## A Word About Senior Devs
 
-Why are senior developers respected? Not because they type faster. Not because they know every framework. It's because they have seen things. Unspeakable things. Production incidents that would make your hair stand on end. Systems that collapsed in ways nobody thought geometrically possible.
+Why are senior developers respected? Not because they type faster. Not because they know every framework. It's because they have seen things. Unspeakable things. Production incidents that would make your hair stand on end. Systems that collapsed in ways nobody thought geometrically possible, well, because things break, sometimes in the most spectacular ways possible.
 
 And they got humbled. And they got better.
 
@@ -112,6 +112,6 @@ You can't build a strong foundation on shortcuts. You can't debug what you don't
 
 To the junior devs reading this: Don't lose heart. The landscape looks intimidating right now: new tools, loud voices, constantly shifting ground. Learn the basics. Understand the core problems. Let AI be your accelerator, not your replacement. The fundamentals will always be your compass.
 
-To the senior devs: Your hard-won knowledge and battle-tested intuition are not obsolete. They're more valuable now than ever, because someone has to know when the AI is confidently wrong. Now you just get to move faster — with better prompts, sharper instincts, and hopefully a little less of the Friday chaos.
+To the senior devs: Your hard-won knowledge and battle-tested intuition are not obsolete. They're more valuable now than ever, because someone has to know when the AI is confidently wrong. Now you just get to move faster, with better prompts, sharper instincts, and hopefully less stressful Friday.
 
 And to everyone else: the next time someone says "*learning to code is dead*", kindly remind them that someone still needs to understand why it broke.
