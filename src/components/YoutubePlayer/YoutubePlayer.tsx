@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import ReactPlayer from 'react-player';
 import styles from './styles.module.css';
 import clsx from "clsx";
@@ -17,6 +17,29 @@ interface YoutubePlayerProps {
 }
 
 const YoutubePlayer: React.FC<YoutubePlayerProps> = ({videoId, children}) => {
+    const [isUnavailable, setIsUnavailable] = useState(false);
+    const youtubeUrl = `https://www.youtube.com/watch?v=${videoId}`;
+
+    useEffect(() => {
+        setIsUnavailable(false);
+
+        const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
+            const reason = event.reason;
+
+            if (
+                reason instanceof Event &&
+                reason.target instanceof HTMLScriptElement &&
+                reason.target.src === 'https://www.youtube.com/iframe_api'
+            ) {
+                event.preventDefault();
+                setIsUnavailable(true);
+            }
+        };
+
+        window.addEventListener('unhandledrejection', handleUnhandledRejection);
+        return () => window.removeEventListener('unhandledrejection', handleUnhandledRejection);
+    }, [videoId]);
+
     if (!videoId || typeof videoId !== 'string' || videoId.length !== 11) {
         return (
             <div className={clsx(styles.errorContainer, "margin-top--lg", "margin-bottom--lg")}>
@@ -26,19 +49,32 @@ const YoutubePlayer: React.FC<YoutubePlayerProps> = ({videoId, children}) => {
         );
     }
 
-    const youtubeUrl = `https://www.youtube.com/watch?v=${videoId}`;
-
     return (
         <div className="margin-top--lg margin-bottom--lg">
-            <ReactPlayer
-                controls={true}
-                style={{
-                    width: '100%',
-                    height: 'auto',
-                    aspectRatio: '16/9'
-                }}
-                src={youtubeUrl}
-            />
+            {isUnavailable ? (
+                <div className={styles.errorContainer} role="alert">
+                    <p>⚠️ Unable to load this YouTube video.</p>
+                    <p>It may be unavailable or blocked by your network.</p>
+                    <Link
+                        to={youtubeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Watch on YouTube
+                    </Link>
+                </div>
+            ) : (
+                <ReactPlayer
+                    controls={true}
+                    style={{
+                        width: '100%',
+                        height: 'auto',
+                        aspectRatio: '16/9'
+                    }}
+                    src={youtubeUrl}
+                    onError={() => setIsUnavailable(true)}
+                />
+            )}
 
             {children && (
                 <Link

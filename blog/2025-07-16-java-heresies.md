@@ -121,7 +121,7 @@ There are workarounds for some unsigned solutions, but they are messy and probab
 
 ## `String`'s Questionable Immutability
 
-I've written a dedicated article [here](2025-06-24-string-immutability-truth.md), but to sum up:
+I've written a dedicated article [here](./2026-08-15-string-immutability-hiccups.md), but to sum up:
 
 :::warning
 
@@ -129,7 +129,7 @@ I've written a dedicated article [here](2025-06-24-string-immutability-truth.md)
 
 :::
 
-Why the distinction? Because of the presence of two non-`final` fields: `hash` and `hashIsZero` (or just a single `hash` field if you're using JDK 8 and below). By the strict definition of an immutable class, `String` doesn't fit the bill, unlike the truly immutable ones like `Optional` or `LocalDateTime`.
+Why the distinction? Because of the presence of two non-`final` fields: `hash` and `hashIsZero` (or just a single `hash` field if you're using JDK 12 and below). By the strict definition of an immutable class, `String` doesn't fit the bill, unlike the truly immutable ones like `Optional` or `LocalDateTime`.
 
 But here's the thing: despite this technical impurity, `String` still delivers all the benefits that immutable classes bring. The mutable fields are purely internal optimizations for hash code caching, invisible to the outside world. Your `String` objects still behave as if they're completely immutable, which is what actually matters in practice.
 
