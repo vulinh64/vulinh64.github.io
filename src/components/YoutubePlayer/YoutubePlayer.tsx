@@ -23,21 +23,36 @@ const YoutubePlayer: React.FC<YoutubePlayerProps> = ({videoId, children}) => {
     useEffect(() => {
         setIsUnavailable(false);
 
-        const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
-            const reason = event.reason;
+        const isYoutubeApiLoadError = (reason: unknown): boolean =>
+            reason instanceof Event &&
+            reason.target instanceof HTMLScriptElement &&
+            reason.target.src === 'https://www.youtube.com/iframe_api';
 
-            if (
-                reason instanceof Event &&
-                reason.target instanceof HTMLScriptElement &&
-                reason.target.src === 'https://www.youtube.com/iframe_api'
-            ) {
+        const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
+            if (isYoutubeApiLoadError(event.reason)) {
                 event.preventDefault();
+                event.stopImmediatePropagation();
                 setIsUnavailable(true);
             }
         };
 
-        window.addEventListener('unhandledrejection', handleUnhandledRejection);
-        return () => window.removeEventListener('unhandledrejection', handleUnhandledRejection);
+        // Script failures are dispatched before the library's rejected promise.
+        // Capture this exact external-script failure so the development overlay
+        // does not treat a corporate-network block as an application crash.
+        const handleScriptError = (event: ErrorEvent) => {
+            if (isYoutubeApiLoadError(event)) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                setIsUnavailable(true);
+            }
+        };
+
+        window.addEventListener('error', handleScriptError, true);
+        window.addEventListener('unhandledrejection', handleUnhandledRejection, true);
+        return () => {
+            window.removeEventListener('error', handleScriptError, true);
+            window.removeEventListener('unhandledrejection', handleUnhandledRejection, true);
+        };
     }, [videoId]);
 
     if (!videoId || typeof videoId !== 'string' || videoId.length !== 11) {
@@ -52,9 +67,10 @@ const YoutubePlayer: React.FC<YoutubePlayerProps> = ({videoId, children}) => {
     return (
         <div className="margin-top--lg margin-bottom--lg">
             {isUnavailable ? (
-                <div className={styles.errorContainer} role="alert">
-                    <p>⚠️ Unable to load this YouTube video.</p>
-                    <p>It may be unavailable or blocked by your network.</p>
+                <div className={styles.unavailableContainer} role="alert">
+                    <span className={styles.errorCode}>404</span>
+                    <h3>YouTube video unavailable</h3>
+                    <p>This video could not be loaded. YouTube may be blocked by your network.</p>
                     <Link
                         to={youtubeUrl}
                         target="_blank"

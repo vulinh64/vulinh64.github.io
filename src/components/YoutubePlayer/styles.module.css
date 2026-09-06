@@ -4,6 +4,40 @@
     color: red;
 }
 
+.unavailableContainer {
+    align-items: center;
+    aspect-ratio: 16 / 9;
+    background: var(--ifm-background-surface-color);
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: var(--ifm-global-radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+.unavailableContainer h3,
+.unavailableContainer p {
+    margin: 0;
+}
+
+.unavailableContainer p {
+    margin-top: 0.5rem;
+}
+
+.unavailableContainer a {
+    margin-top: 1rem;
+}
+
+.errorCode {
+    color: var(--ifm-color-danger);
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+}
+
 .subtitle {
     display: block;
     font-size: 0.75rem;
