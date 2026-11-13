@@ -189,6 +189,7 @@ h2 a[target='_blank']:before {
 h2 {
     border-bottom: var(--border-very-thin) solid var(--ifm-toc-border-color);
     padding-bottom: 0.5em;
+    font-weight: normal;
 }
 
 /* Stupid hack */
