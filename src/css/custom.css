@@ -96,9 +96,8 @@ blockquote {
     color: inherit;
 }
 
-[class*="alert--"],
 h2,
-[class*="admonitionHeading"] {
+details {
     transition: var(--border-hover-transition);
 }
 
@@ -122,32 +121,24 @@ article details {
     background-color: transparent;
 }
 
-.alert--secondary,
-.alert--warning,
-.alert--info,
-.alert--danger,
-.alert--success {
-    color: var(--ifm-font-color-base);
-    background-color: transparent;
+/* A faint tint marks the box; only the icon and title carry strong color */
+.theme-admonition {
+    --admonition-tint: 8%;
+    --admonition-accent: color-mix(in srgb, var(--ifm-alert-border-color) 65%, white);
+    --ifm-alert-foreground-color: var(--admonition-accent); /* Icon */
+
     margin-top: var(--admonition-margin-vertical);
     margin-bottom: var(--admonition-margin-vertical);
-}
-
-[class*="alert--"]:hover {
-    border-top-color: var(--ifm-alert-border-color);
-    border-right-color: var(--ifm-alert-border-color);
-    border-bottom-color: var(--ifm-alert-border-color);
-}
-
-.theme-admonition:hover [class*="admonitionHeading"] {
-    border-bottom-color: var(--ifm-alert-border-color);
-    transition: var(--border-hover-transition);
+    border: 0;
+    border-left: 4px solid var(--ifm-alert-border-color);
+    box-shadow: none;
+    background-color: color-mix(in srgb, var(--ifm-alert-border-color) var(--admonition-tint), transparent);
+    color: var(--ifm-font-color-base);
 }
 
 [class*="admonitionHeading"] {
-    padding-bottom: 0.5em;
-    border-bottom: var(--border-very-thin) solid var(--ifm-toc-border-color);
-    margin-bottom: 1.2em;
+    margin-bottom: 1.05em;
+    color: var(--admonition-accent);
 }
 
 [class*="admonitionIcon"] {
@@ -234,12 +225,6 @@ h2 {
 
 .avatar {
     padding-bottom: 2em;
-}
-
-.theme-admonition {
-    border-top: var(--border-very-thin) solid var(--ifm-toc-border-color);
-    border-right: var(--border-very-thin) solid var(--ifm-toc-border-color);
-    border-bottom: var(--border-very-thin) solid var(--ifm-toc-border-color);
 }
 
 .tabs-container {
