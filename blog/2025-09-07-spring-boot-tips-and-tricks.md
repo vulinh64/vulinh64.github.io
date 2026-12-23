@@ -5,6 +5,7 @@ authors: [vulinh64]
 tags: [java, spring boot]
 description: Don't shoot yourself in the foot (or your teammates) in Spring Boot!
 thumbnail: 2025-09-07-spring-boot-tips-and-tricks.png
+featured: true
 image: ./thumbnails/2025-09-07-spring-boot-tips-and-tricks.png
 ---
 

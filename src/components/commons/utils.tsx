@@ -7,3 +7,12 @@ export function getThumbnailSrc(filename?: string): string | null {
         return null; // File not found -> no thumbnail
     }
 }
+
+/** A blog post as provided by src/plugins/homepage-posts.js */
+export interface HomepagePost {
+    title: string;
+    description: string;
+    permalink: string;
+    date: string;
+    thumbnail?: string;
+}

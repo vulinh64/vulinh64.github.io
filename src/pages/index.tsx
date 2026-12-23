@@ -6,7 +6,8 @@ import RecentBlogPosts from "../components/RecentBlogPosts";
 import FeatureArticles from "../components/FeatureArticles";
 import styles from "./index.module.css";
 import {JSX} from "react";
-import {currentFeatureArticles} from "../components/FeatureArticles/feature-articles";
+import {usePluginData} from "@docusaurus/useGlobalData";
+import {HomepagePost} from "../components/commons/utils";
 import {DocusaurusContext} from "@docusaurus/types";
 
 function HomepageHeader(): JSX.Element {
@@ -25,6 +26,10 @@ function HomepageHeader(): JSX.Element {
 
 export default function Home(): JSX.Element {
     const {siteConfig}: DocusaurusContext = useDocusaurusContext();
+    const {featured, recent} = usePluginData("homepage-posts") as {
+        featured: HomepagePost[];
+        recent: HomepagePost[];
+    };
 
     return (
         <Layout
@@ -32,8 +37,8 @@ export default function Home(): JSX.Element {
             description="My own space for writing random stuff..."
         >
             <HomepageHeader/>
-            <FeatureArticles articles={currentFeatureArticles}/>
-            <RecentBlogPosts/>
+            {featured.length > 0 && <FeatureArticles articles={featured}/>}
+            <RecentBlogPosts posts={recent}/>
         </Layout>
     );
 }

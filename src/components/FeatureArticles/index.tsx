@@ -1,17 +1,17 @@
 import React, {useCallback, useRef, useState} from 'react';
 import styles from './styles.module.css';
 import clsx from "clsx";
-import {FeatureArticle} from "./feature-articles";
-import {getThumbnailSrc} from "../commons/utils";
+import Link from "@docusaurus/Link";
+import {getThumbnailSrc, HomepagePost} from "../commons/utils";
 
 interface FeatureArticlesProps {
-    articles: FeatureArticle[];
+    articles: HomepagePost[];
 }
 
 type Direction = 'left' | 'right';
 type InteractionType = 'swipe' | 'dot';
 
-const useCarousel = (articles: FeatureArticle[], animationDuration: number = 300) => {
+const useCarousel = (articles: HomepagePost[], animationDuration: number = 300) => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [direction, setDirection] = useState<Direction | null>(null);
     const [isAnimating, setIsAnimating] = useState(false);
@@ -91,8 +91,7 @@ const FeatureArticles: React.FC<FeatureArticlesProps> = ({articles}) => {
 
     const currentArticle = articles[currentIndex];
 
-    // Construct thumbnail filename: ${date}-${slug}
-    const backgroundImage = getThumbnailSrc(`${currentArticle.date}-${currentArticle.slug}.png`) ?? "/img/feature-article.png";
+    const backgroundImage = getThumbnailSrc(currentArticle.thumbnail) ?? "/img/feature-article.png";
 
     const backgroundStyle = backgroundImage
         ? {backgroundImage: `url(${backgroundImage})`}
@@ -120,13 +119,14 @@ const FeatureArticles: React.FC<FeatureArticlesProps> = ({articles}) => {
                     <p className={clsx(styles.articleSubtitle)}>Published on {Intl.DateTimeFormat('en-US', {
                         year: 'numeric',
                         month: 'short',
-                        day: 'numeric'
+                        day: 'numeric',
+                        timeZone: 'UTC'
                     }).format(new Date(currentArticle.date))}</p>
-                    <p className={clsx(styles.articleExcerpt, "margin-top--lg margin-bottom--lg")}>{currentArticle.excerpt}</p>
+                    <p className={clsx(styles.articleExcerpt, "margin-top--lg margin-bottom--lg")}>{currentArticle.description}</p>
                 </div>
-                <a href={`/blog/${currentArticle.slug}`} className={styles.readMoreBtn}>
+                <Link to={currentArticle.permalink} className={styles.readMoreBtn}>
                     Read More
-                </a>
+                </Link>
                 <div className={clsx(styles.navigation, "margin-top--md")}>
                     <div className={styles.dots}>
                         {articles.map((_, index) => (

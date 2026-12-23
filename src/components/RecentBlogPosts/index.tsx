@@ -3,43 +3,26 @@ import Link from "@docusaurus/Link";
 import Heading from "@theme/Heading";
 import styles from "./styles.module.css";
 import CustomBlogThumbnail from "../CustomBlogThumbnail"
+import {HomepagePost} from "../commons/utils";
 
-const recentPosts = require("../../../.docusaurus/docusaurus-plugin-content-blog/default/blog-post-list-prop-default.json");
-
-const MAX_RECENT_POST: number = 10;
-
-function BlogPostItem({title, date, permalink}) {
-    const formattedDate = date
-        ? new Date(date).toISOString().split("T")[0]
-        : "Unknown date";
-
-    // extract slug after /blog/
-    const slug = permalink.replace(/^\/blog\//, "");
-
-    // construct expected thumbnail filename
-    const thumbnailFilename = `${formattedDate}-${slug}.png`;
-
+function BlogPostItem({title, date, permalink, thumbnail}: HomepagePost) {
     return (
         <Link to={permalink} className={clsx("text--no-decoration", styles.blogPostItem)}>
-            <CustomBlogThumbnail filename={thumbnailFilename} />
+            <CustomBlogThumbnail filename={thumbnail} />
 
             <Heading as="h2" className={clsx(styles.blogPostTitle, "margin-top--md", "margin-bottom--md")}>
                 {title}
             </Heading>
 
-            {date && (
-                <div className={clsx(styles.blogPostDate)}>
-                    <time dateTime={new Date(date).toISOString()}>{formattedDate}</time>
-                </div>
-            )}
+            <div className={clsx(styles.blogPostDate)}>
+                <time dateTime={date}>{date.split("T")[0]}</time>
+            </div>
         </Link>
     );
 }
 
-export default function RecentBlogPosts() {
-    const items = recentPosts?.items?.filter((item) => !item.unlisted) ?? [];
-
-    if (items.length === 0) {
+export default function RecentBlogPosts({posts}: {posts: HomepagePost[]}) {
+    if (posts.length === 0) {
         return (
             <section className="container margin-vert--lg text--center">
                 <Heading as="h1">🚧 No blog posts yet 🚧</Heading>
@@ -53,9 +36,9 @@ export default function RecentBlogPosts() {
                 Recent Blog Posts
             </Heading>
             <div className="row">
-                {items.slice(0, MAX_RECENT_POST).map(({title, date, permalink}, index) => (
-                    <div key={index} className={clsx("col", "col--6", "margin-bottom--lg")}>
-                        <BlogPostItem title={title} date={date} permalink={permalink} />
+                {posts.map((post) => (
+                    <div key={post.permalink} className={clsx("col", "col--6", "margin-bottom--lg")}>
+                        <BlogPostItem {...post} />
                     </div>
                 ))}
             </div>

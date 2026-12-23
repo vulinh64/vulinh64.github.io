@@ -13,7 +13,6 @@ import {
 /** @type {import('@docusaurus/types').Config} */
 const config = {
     markdown: {
-        mermaid: true,
         hooks: {
             onBrokenMarkdownLinks: "warn",
             onBrokenMarkdownImages: "warn"
@@ -21,6 +20,7 @@ const config = {
     },
     plugins: [
         'docusaurus-plugin-zooming',
+        './src/plugins/homepage-posts.js',
     ],
     title: 'Vu Linh Java',
     tagline: 'Random stuff I wrote (with some assistance from ChatGPT)',
@@ -34,14 +34,7 @@ const config = {
     // Set the production url of your site here
     url: 'https://vulinhjava.io.vn',
     // Set the /<baseUrl>/ pathname under which your site is served
-    // For GitHub pages deployment, it is often '/<projectName>/'
     baseUrl: '/',
-
-    // GitHub pages deployment config.
-    // If you aren't using GitHub pages, you don't need these.
-    // organizationName: 'vulinh64', // Usually your GitHub org/user name.
-    // projectName: 'vulinh64.github.io', // Usually your repo name.
-    // deploymentBranch: 'gh-pages',
 
     onBrokenLinks: 'throw',
 
