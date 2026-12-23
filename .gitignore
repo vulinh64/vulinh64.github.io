@@ -90,6 +90,7 @@ nb-configuration.xml
 
 # Generated files
 .docusaurus
+/.thumbnails
 .cache-loader
 
 # Misc

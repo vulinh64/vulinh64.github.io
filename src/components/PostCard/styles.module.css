@@ -1,0 +1,130 @@
+/* Type follows the blog: regular-weight titles, 0.9rem dates and tags */
+.card {
+    position: relative; /* The title link stretches over the whole card */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.normal,
+.small {
+    border: 1px solid var(--ifm-toc-border-color);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: rgba(128, 128, 128, 5%);
+}
+
+.normal:hover,
+.small:hover {
+    border-color: var(--ifm-color-primary);
+}
+
+.artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.lead .artwork {
+    border-radius: 0.5rem;
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.25rem;
+}
+
+.lead .body {
+    padding: 1.5rem 0 0;
+}
+
+.small .body {
+    padding: 1rem;
+}
+
+.heading {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.35;
+    text-wrap: balance;
+}
+
+.lead .heading {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+}
+
+.small .heading {
+    font-size: 1.1rem;
+}
+
+.link {
+    color: var(--ifm-font-color-base);
+}
+
+.link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.5rem;
+}
+
+.link:hover,
+.card:hover .link {
+    color: var(--ifm-color-primary);
+    text-decoration: none;
+}
+
+.link:focus-visible {
+    outline: none;
+}
+
+.link:focus-visible::after {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: -2px;
+}
+
+/* No inner padding on the lead card, so keep the outline off its text */
+.lead .link:focus-visible::after {
+    outline-offset: 0.5rem;
+}
+
+.description {
+    margin: 0.5rem 0 0;
+    line-height: 1.75;
+}
+
+.small .description {
+    font-size: 0.9rem;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.tags {
+    position: relative; /* Keeps tags clickable above the stretched link */
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.meta time,
+.tags li {
+    margin: 0;
+    line-height: 1.75;
+}

@@ -1,32 +1,95 @@
-.heroBanner {
-    padding: 4rem 0;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+/* Thumbnails are 960px wide: a wider page would blur the lead artwork */
+.page {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 5rem;
 }
 
-@media screen and (max-width: 996px) {
-    .heroBanner {
-        padding: 2rem;
+.intro {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.cup {
+    flex-shrink: 0;
+}
+
+.name {
+    margin: 0;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    line-height: 1.2;
+}
+
+.tagline {
+    margin: 0.25rem 0 0;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.profiles {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0.5rem 0 0;
+    line-height: 1.5;
+}
+
+.section {
+    margin-top: 4.5rem;
+}
+
+.sectionHeading {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 0;
+    font-size: 2rem; /* Weight comes from custom.css, as in the blog */
+}
+
+.recent,
+.featured {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.recent {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 2rem;
+}
+
+.featured {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 996px) {
+    .featured {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-.buttons {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+@media (max-width: 640px) {
+    .page {
+        padding-top: 1.5rem;
+    }
 
-.imageContainer {
-    height: auto;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-}
+    .intro {
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
 
-/* On wider viewports, make it 70% of the viewport width */
-@media (min-width: 960px) {
-    .imageContainer {
-        max-width: 70%;
+    .cup {
+        width: 56px;
+        height: 56px;
+    }
+
+    .section {
+        margin-top: 3rem;
+    }
+
+    .recent,
+    .featured {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

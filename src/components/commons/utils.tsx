@@ -14,5 +14,6 @@ export interface HomepagePost {
     description: string;
     permalink: string;
     date: string;
-    thumbnail?: string;
+    tags: { label: string; permalink: string }[];
+    thumbnail: string;
 }

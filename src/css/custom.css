@@ -279,3 +279,8 @@ hr {
     background: var(--ifm-toc-border-color);
     margin: 2.5em 0;
 }
+
+/* Infima's close button is black, which disappears on the dark bar */
+[class*="announcementBar"] .close {
+    color: inherit;
+}
