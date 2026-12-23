@@ -8,7 +8,7 @@ import {getThumbnailSrc} from '../components/commons/thumbnails.js';
 const RECENT_POSTS = 6;
 
 function toPostSummary({metadata}) {
-    const {title, description, permalink, date, tags, frontMatter} = metadata;
+    const {title, description, permalink, date, tags, readingTime, frontMatter} = metadata;
 
     return {
         title,
@@ -17,6 +17,7 @@ function toPostSummary({metadata}) {
         date: new Date(date).toISOString(),
         tags: tags.map(({label, permalink}) => ({label, permalink})),
         thumbnail: getThumbnailSrc(frontMatter.thumbnail),
+        readingTime,
     };
 }
 
