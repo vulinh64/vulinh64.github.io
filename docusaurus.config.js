@@ -20,6 +20,7 @@ const config = {
     },
     plugins: [
         'docusaurus-plugin-zooming',
+        './src/plugins/homepage-posts.js',
     ],
     title: 'Vu Linh Java',
     tagline: 'Random stuff I wrote (with some assistance from ChatGPT)',
