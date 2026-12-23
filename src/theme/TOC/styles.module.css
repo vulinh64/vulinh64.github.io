@@ -3,10 +3,50 @@
    ============================================================================= */
 
 .desktopTableOfContents {
-    max-height: calc(100vh - (var(--ifm-navbar-height) + 2rem));
-    overflow-y: auto;
+    --ifm-toc-link-color: #b0b3b8; /* Quieter than the article, like Recent Posts */
+
     position: sticky;
-    top: calc(var(--ifm-navbar-height) + 1rem);
+    top: calc(var(--ifm-navbar-height) + 2rem); /* Level with Recent Posts */
+}
+
+/* Stays in place while the list slides up beneath it */
+.desktopHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: -0.5rem;
+    font-weight: var(--ifm-font-weight-bold);
+}
+
+/* Cuts the list off below the header as it slides up */
+.desktopViewport {
+    margin-top: 0.5rem;
+    overflow: hidden;
+}
+
+.desktopPanel {
+    max-height: calc(100vh - var(--ifm-navbar-height) - 2rem - 2.75rem);
+    overflow-y: auto;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, visibility 0s;
+}
+
+:global(html[data-contents='hidden']) .desktopPanel {
+    visibility: hidden; /* Also takes the links out of the Tab order */
+    opacity: 0;
+    transform: translateY(-100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, visibility 0s 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .desktopPanel {
+        transition: none !important;
+    }
+}
+
+/* Let long code in headings wrap instead of scrolling sideways */
+.desktopTableOfContents code {
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 /* =============================================================================

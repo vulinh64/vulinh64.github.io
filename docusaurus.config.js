@@ -42,6 +42,15 @@ const config = {
 
     onBrokenLinks: 'throw',
 
+    headTags: [
+        {
+            // Restores hidden side panels, see src/components/PanelToggle/useHideable.ts
+            tagName: 'script',
+            attributes: {},
+            innerHTML: "try{['recent-posts','contents'].forEach(function(n){if(localStorage.getItem(n)==='hidden')document.documentElement.setAttribute('data-'+n,'hidden')})}catch(e){}",
+        },
+    ],
+
     // Even if you don't use internationalization, you can use this field to set
     // useful metadata like html lang. For example, if your site is Chinese, you
     // may want to replace "en" with "zh-Hans".

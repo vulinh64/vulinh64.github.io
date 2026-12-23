@@ -48,8 +48,7 @@ export default function BlogPostItem({children, className}: BlogPostItemProps) {
             <BlogPostItemFooter/>
 
             {!containerClassName && (comment ?? true) && (
-                <div>
-                    <hr/>
+                <div className="margin-top--xl">
                     <DiscussionEmbed
                         shortname="vulinhjava"
                         config={{
