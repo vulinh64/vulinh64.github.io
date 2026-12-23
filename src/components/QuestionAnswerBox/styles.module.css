@@ -1,58 +1,73 @@
-.customDetails {
-    border: var(--border-very-thin) solid var(--ifm-toc-border-color) !important;
-    border-radius: 1em !important;
+/* !important: custom.css styles every <details> as a box, also with !important */
+.item {
+    margin: 2em 0 !important;
+    border: solid var(--ifm-toc-border-color) !important;
+    border-width: 1px 0 !important;
 }
 
-.customDetails:hover {
-    border: var(--border-very-thin) solid var(--ifm-color-primary-darkest) !important;
+/* Consecutive questions share one line instead of leaving a gap */
+.item:has(+ .item) {
+    margin-bottom: 0 !important;
 }
 
-/* Add border-bottom when details is expanded */
-.customDetails[open] .questionBox {
-    border-bottom: var(--border-very-thin) solid var(--ifm-toc-border-color) !important;
-}
-
-.questionBox {
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    padding-top: 0.5em;
-    padding-bottom: 0.5em;
-}
-
-.questionIcon::before {
-    content: "📘"; /* default closed state */
-    font-size: 1.5em;
-    padding: 0.5em;
-    display: inline-block;
+.item + .item {
+    margin-top: 0 !important;
+    border-top-width: 0 !important;
 }
 
 .question {
-    font-weight: bold;
-    font-style: italic;
-}
-
-/* Swap emoji when details is open */
-.customDetails[open] .questionIcon::before {
-    content: "📖";
-}
-
-.answerContent {
     display: flex;
-    align-items: flex-start;
-    border-radius: 0.5em;
-    width: 100%; /* Ensure container takes full available width */
-    box-sizing: border-box; /* Explicitly set box-sizing */
-    padding-top: 1em;
-    padding-left: 1em;
-    padding-right: 0.8em;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0.25rem;
+    font-weight: bold;
+    line-height: 1.6;
+    list-style: none;
+    cursor: pointer;
+}
+
+.question::-webkit-details-marker {
+    display: none;
+}
+
+.question:hover {
+    color: var(--ifm-color-primary);
+}
+
+.question:focus-visible {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Arrow: points down, flips up when open */
+.question::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.35rem;
+    border: solid var(--ifm-color-primary);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.item[open] > .question::after {
+    transform: translateY(25%) rotate(225deg);
 }
 
 .answer {
-    flex: 1;
-    min-width: 0; /* Prevent flex item from overflowing */
+    padding: 0.25rem 0.25rem 1.5rem 1.25rem;
 }
 
-.questionBox::-webkit-details-marker {
-    display: none;
+.answer > :last-child {
+    margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .question::after {
+        transition: none;
+    }
 }

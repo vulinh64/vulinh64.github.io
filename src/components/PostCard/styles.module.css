@@ -1,0 +1,169 @@
+/* Type follows the blog: regular-weight titles, 0.9rem dates and tags */
+.card {
+    --post-card-muted: #b0b3b8;
+
+    position: relative; /* The title link stretches over the whole card */
+}
+
+/*
+ * Artwork, header, description and footer are rows shared with the neighbouring
+ * cards, so a long title keeps the text below it level across the row.
+ * The parent must be a grid.
+ */
+.normal,
+.small {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    row-gap: 0;
+    border: 1px solid var(--ifm-toc-border-color);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: var(--ifm-background-surface-color);
+}
+
+.small {
+    grid-row: span 3; /* No footer */
+}
+
+.normal:hover,
+.small:hover {
+    border-color: var(--ifm-color-primary);
+}
+
+.artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.lead .artwork {
+    border-radius: 0.5rem;
+}
+
+.header {
+    padding: 1.25rem 1.25rem 1rem;
+}
+
+.lead .header {
+    padding: 1.5rem 0 0;
+}
+
+.small .header {
+    padding: 1rem 1rem 0.75rem;
+}
+
+.heading {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.35;
+    text-wrap: balance;
+}
+
+.lead .heading {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+}
+
+.small .heading {
+    font-size: 1.1rem;
+}
+
+.link {
+    color: var(--ifm-font-color-base);
+}
+
+.link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.5rem;
+}
+
+.link:hover,
+.card:hover .link {
+    color: var(--ifm-color-primary);
+    text-decoration: none;
+}
+
+.link:focus-visible {
+    outline: none;
+}
+
+.link:focus-visible::after {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: -2px;
+}
+
+/* No inner padding on the lead card, so keep the outline off its text */
+.lead .link:focus-visible::after {
+    outline-offset: 0.5rem;
+}
+
+.description {
+    margin: 0 1.25rem;
+    padding: 1rem 0 1.25rem;
+    border-top: 1px solid var(--ifm-toc-border-color);
+    line-height: 1.75;
+    color: var(--post-card-muted);
+}
+
+.lead .description {
+    margin: 0;
+    padding: 0.5rem 0 0;
+    border-top: 0;
+}
+
+.small .description {
+    margin: 0 1rem;
+    padding: 0.75rem 0 1rem;
+    font-size: 0.9rem;
+}
+
+.meta {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--post-card-muted);
+}
+
+/* Footer: tags only, set apart from the text above */
+.tags {
+    position: relative; /* Keeps tags clickable above the stretched link */
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.875rem 1.25rem;
+    border-top: 1px solid var(--ifm-toc-border-color);
+    list-style: none;
+    pointer-events: none; /* Gaps between tags still open the post */
+}
+
+.lead .tags {
+    padding: 1rem 0 0;
+    border-top: 0;
+}
+
+.tags li {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.tag {
+    display: block;
+    padding: 0.1rem 0.7rem;
+    border-radius: 1rem;
+    background-color: rgba(37, 194, 160, 12%);
+    font-size: 0.85rem;
+    pointer-events: auto;
+}
+
+.tag:hover {
+    background-color: rgba(37, 194, 160, 25%);
+    text-decoration: none;
+}

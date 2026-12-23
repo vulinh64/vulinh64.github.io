@@ -1,0 +1,10 @@
+{
+  "theme.SearchModal.searchBox.placeholderText": {
+    "message": "Search posts",
+    "description": "The placeholder text for the main search input field"
+  },
+  "theme.SearchModal.placeholder": {
+    "message": "Search posts",
+    "description": "The placeholder of the input of the DocSearch pop-up modal"
+  }
+}

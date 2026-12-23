@@ -79,24 +79,28 @@ pre code {
     font-feature-settings: "liga" 0, "calt" 0;
 }
 
-blockquote {
-    border-left: 0.5em solid var(--ifm-color-primary-darker);
-    border-top: var(--border-very-thin) solid var(--ifm-toc-border-color);
-    border-bottom: var(--border-very-thin) solid var(--ifm-toc-border-color);
-    border-right: var(--border-very-thin) solid var(--ifm-toc-border-color);
-    padding: 1em 1em 1em 1.2em;
-    margin-top: var(--admonition-margin-vertical);
-    margin-bottom: var(--admonition-margin-vertical);
+/* Long inline code (image names, URLs) would make small screens scroll sideways */
+@media screen and (max-width: 996px) {
+    :not(pre) > code {
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
 }
 
-blockquote,
-[class*="alert--"],
+/* Part of the text, unlike admonitions: a slim bar, no box */
+blockquote {
+    margin: 1.75em 0;
+    padding: 0.15em 0 0.15em 1.25em;
+    border-left: 3px solid var(--ifm-color-primary-darker);
+    border-radius: 2px;
+    color: inherit;
+}
+
 h2,
-[class*="admonitionHeading"] {
+details {
     transition: var(--border-hover-transition);
 }
 
-blockquote:hover,
 h2:hover,
 .tabs-container:hover,
 details:hover {
@@ -117,32 +121,24 @@ article details {
     background-color: transparent;
 }
 
-.alert--secondary,
-.alert--warning,
-.alert--info,
-.alert--danger,
-.alert--success {
-    color: var(--ifm-font-color-base);
-    background-color: transparent;
+/* A faint tint marks the box; only the icon and title carry strong color */
+.theme-admonition {
+    --admonition-tint: 5%;
+    --admonition-accent: color-mix(in srgb, var(--ifm-alert-border-color) 65%, white);
+    --ifm-alert-foreground-color: var(--admonition-accent); /* Icon */
+
     margin-top: var(--admonition-margin-vertical);
     margin-bottom: var(--admonition-margin-vertical);
-}
-
-[class*="alert--"]:hover {
-    border-top-color: var(--ifm-alert-border-color);
-    border-right-color: var(--ifm-alert-border-color);
-    border-bottom-color: var(--ifm-alert-border-color);
-}
-
-.theme-admonition:hover [class*="admonitionHeading"] {
-    border-bottom-color: var(--ifm-alert-border-color);
-    transition: var(--border-hover-transition);
+    border: 0;
+    border-left: 4px solid var(--ifm-alert-border-color);
+    box-shadow: none;
+    background-color: color-mix(in srgb, var(--ifm-alert-border-color) var(--admonition-tint), transparent);
+    color: var(--ifm-font-color-base);
 }
 
 [class*="admonitionHeading"] {
-    padding-bottom: 0.5em;
-    border-bottom: var(--border-very-thin) solid var(--ifm-toc-border-color);
-    margin-bottom: 1.2em;
+    margin-bottom: 1.05em;
+    color: var(--admonition-accent);
 }
 
 [class*="admonitionIcon"] {
@@ -231,12 +227,6 @@ h2 {
     padding-bottom: 2em;
 }
 
-.theme-admonition {
-    border-top: var(--border-very-thin) solid var(--ifm-toc-border-color);
-    border-right: var(--border-very-thin) solid var(--ifm-toc-border-color);
-    border-bottom: var(--border-very-thin) solid var(--ifm-toc-border-color);
-}
-
 .tabs-container {
     border: var(--border-very-thin) solid var(--ifm-toc-border-color);
     padding: 0 0.8em 1em 0.8em;
@@ -278,4 +268,77 @@ details a:hover {
 hr {
     background: var(--ifm-toc-border-color);
     margin: 2.5em 0;
+}
+
+/* Infima's close button is black, which disappears on the dark bar */
+[class*="announcementBar"] .close {
+    color: inherit;
+}
+
+/* Lists of post cards: same width as the homepage, no sidebar */
+.blog-list-page main,
+.blog-tags-post-list-page main,
+.blog-authors-posts-page main {
+    flex: 0 1 1080px;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+/*
+ * Search box and dialog in the site's colors instead of Algolia's navy.
+ * :root makes this win over Algolia's own dark theme, which loads later.
+ */
+html[data-theme='dark']:root {
+    --docsearch-primary-color: var(--ifm-color-primary);
+    --docsearch-soft-primary-color: rgba(37, 194, 160, 12%);
+    --docsearch-highlight-color: var(--ifm-color-primary);
+    --docsearch-hit-highlight-color: rgba(37, 194, 160, 12%);
+    --docsearch-focus-color: var(--ifm-color-primary);
+    --docsearch-text-color: var(--ifm-font-color-base);
+    --docsearch-secondary-text-color: #b0b3b8;
+    --docsearch-muted-color: #b0b3b8;
+    --docsearch-icon-color: #b0b3b8;
+    --docsearch-logo-color: #b0b3b8;
+    --docsearch-subtle-color: var(--ifm-toc-border-color);
+    --docsearch-background-color: var(--ifm-toc-border-color);
+    --docsearch-container-background: rgba(0, 0, 0, 65%);
+    --docsearch-modal-background: var(--ifm-background-surface-color);
+    --docsearch-modal-shadow: 0 0 0 1px var(--ifm-toc-border-color), 0 12px 28px rgba(0, 0, 0, 50%);
+    --docsearch-searchbox-background: var(--ifm-background-color);
+    --docsearch-searchbox-focus-background: var(--ifm-background-color);
+    --docsearch-search-button-background: var(--ifm-background-color);
+    --docsearch-hit-color: var(--ifm-font-color-base);
+    --docsearch-hit-background: var(--ifm-background-color);
+    --docsearch-key-background: var(--ifm-toc-border-color);
+    --docsearch-key-color: var(--ifm-font-color-base);
+    --docsearch-footer-background: var(--ifm-background-surface-color);
+    --docsearch-footer-shadow: 0 -1px 0 0 var(--ifm-toc-border-color);
+}
+
+/* Search results page: same look as the dialog, green only marks the matches */
+.search-page-wrapper article h2 {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.search-page-wrapper article h2 a {
+    color: #c8ccd2;
+}
+
+.search-page-wrapper article,
+.search-page-wrapper article .breadcrumbs__item {
+    color: #8f959e;
+}
+
+.search-page-wrapper article h2 a:hover {
+    color: var(--ifm-color-primary);
+    text-decoration: none;
+}
+
+.search-page-wrapper .search-result-match {
+    padding: 0;
+    background: none;
+    color: var(--ifm-color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }

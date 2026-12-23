@@ -1,18 +1,23 @@
-// Feeds the homepage from blog front matter:
-// - `featured: true` puts a post in the carousel (newest first)
-// - the latest posts fill the "Recent Blog Posts" grid
+// Feeds the homepage from blog front matter. No post appears twice:
+// - latest:   the newest post
+// - recent:   the posts right after it
+// - featured: `featured: true` posts not already shown above, newest first
 
-const MAX_RECENT_POSTS = 10;
+import {getThumbnailSrc} from '../components/commons/thumbnails.js';
 
-function toHomepagePost({metadata}) {
-    const {title, description, permalink, date, frontMatter} = metadata;
+const RECENT_POSTS = 6;
+
+function toPostSummary({metadata}) {
+    const {title, description, permalink, date, tags, readingTime, frontMatter} = metadata;
 
     return {
         title,
         description,
         permalink,
         date: new Date(date).toISOString(),
-        thumbnail: frontMatter.thumbnail,
+        tags: tags.map(({label, permalink}) => ({label, permalink})),
+        thumbnail: getThumbnailSrc(frontMatter.thumbnail),
+        readingTime,
     };
 }
 
@@ -25,13 +30,13 @@ export default function homepagePostsPlugin() {
 
             // Already sorted by the blog plugin, newest first
             const listed = blogPosts.filter(({metadata}) => !metadata.unlisted);
+            const [latest, ...recent] = listed.slice(0, RECENT_POSTS + 1).map(toPostSummary);
+            const featured = listed
+                .slice(RECENT_POSTS + 1)
+                .filter(({metadata}) => metadata.frontMatter.featured === true)
+                .map(toPostSummary);
 
-            actions.setGlobalData({
-                featured: listed
-                    .filter(({metadata}) => metadata.frontMatter.featured === true)
-                    .map(toHomepagePost),
-                recent: listed.slice(0, MAX_RECENT_POSTS).map(toHomepagePost),
-            });
+            actions.setGlobalData({latest: latest ?? null, recent, featured});
         },
     };
 }
