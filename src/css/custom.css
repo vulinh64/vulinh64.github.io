@@ -87,24 +87,21 @@ pre code {
     }
 }
 
+/* Part of the text, unlike admonitions: a slim bar, no box */
 blockquote {
-    border-left: 0.5em solid var(--ifm-color-primary-darker);
-    border-top: var(--border-very-thin) solid var(--ifm-toc-border-color);
-    border-bottom: var(--border-very-thin) solid var(--ifm-toc-border-color);
-    border-right: var(--border-very-thin) solid var(--ifm-toc-border-color);
-    padding: 1em 1em 1em 1.2em;
-    margin-top: var(--admonition-margin-vertical);
-    margin-bottom: var(--admonition-margin-vertical);
+    margin: 1.75em 0;
+    padding: 0.15em 0 0.15em 1.25em;
+    border-left: 3px solid var(--ifm-color-primary-darker);
+    border-radius: 2px;
+    color: inherit;
 }
 
-blockquote,
 [class*="alert--"],
 h2,
 [class*="admonitionHeading"] {
     transition: var(--border-hover-transition);
 }
 
-blockquote:hover,
 h2:hover,
 .tabs-container:hover,
 details:hover {
