@@ -154,25 +154,6 @@ const config = {
                         href: 'https://github.com/vulinh64',
                         label: 'GitHub',
                         position: 'right',
-                    },
-                    {
-                        label: 'Tính thuế TNCN',
-                        position: 'left',
-                        items: [
-                            {
-                                to: '/tax-calculator',
-                                label: 'Tính thuế TNCN',
-                            },
-                            {
-                                to: '/vietnam-tax-calculation',
-                                label: 'Tài liệu tham khảo'
-                            }
-                        ]
-                    },
-                    {
-                        label: 'Spring Cron Generator',
-                        position: 'left',
-                        to: '/spring-cron-generator'
                     }
                 ],
             },

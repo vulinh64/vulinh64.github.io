@@ -6,6 +6,7 @@ import {usePluginData} from "@docusaurus/useGlobalData";
 import Heading from "@theme/Heading";
 import Layout from "@theme/Layout";
 import PostCard from "../components/PostCard";
+import ToolCard, {Tool} from "../components/ToolCard";
 import {PostSummary} from "../components/commons/utils";
 import styles from "./index.module.css";
 
@@ -14,6 +15,22 @@ interface HomepagePosts {
     recent: PostSummary[];
     featured: PostSummary[];
 }
+
+const TOOLS: Tool[] = [
+    {
+        name: "Spring cron generator",
+        description: "Build a Spring or Quartz cron expression without memorizing the syntax.",
+        sample: "0 0 9 * * MON-FRI",
+        to: "/spring-cron-generator",
+    },
+    {
+        name: "Tính thuế TNCN",
+        description: "Tính lương thực nhận từ lương gross, theo quy định trước và từ năm 2026.",
+        sample: "Gross → Net",
+        to: "/tax-calculator",
+        lang: "vi",
+    },
+];
 
 function Intro(): JSX.Element {
     const {siteConfig}: DocusaurusContext = useDocusaurusContext();
@@ -59,6 +76,13 @@ export default function Home(): JSX.Element {
                         </div>
                     </section>
                 )}
+
+                <section className={styles.section}>
+                    <Heading as="h2" className={styles.sectionHeading}>Tools</Heading>
+                    <div className={styles.tools}>
+                        {TOOLS.map((tool) => <ToolCard key={tool.to} {...tool}/>)}
+                    </div>
+                </section>
 
                 {recent.length > 0 && (
                     <section className={styles.section}>

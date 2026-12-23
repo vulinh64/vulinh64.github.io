@@ -49,13 +49,18 @@
 }
 
 .recent,
-.featured {
+.featured,
+.tools {
     display: grid;
     gap: 1.5rem;
 }
 
-.recent {
+.recent,
+.tools {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.recent {
     margin-bottom: 2rem;
 }
 
@@ -89,7 +94,8 @@
         padding-top: 2rem;
     }
 
-    .recent {
+    .recent,
+    .tools {
         grid-template-columns: minmax(0, 1fr);
     }
 
