@@ -283,3 +283,62 @@ hr {
     max-width: 1080px;
     margin: 0 auto;
 }
+
+/*
+ * Search box and dialog in the site's colors instead of Algolia's navy.
+ * :root makes this win over Algolia's own dark theme, which loads later.
+ */
+html[data-theme='dark']:root {
+    --docsearch-primary-color: var(--ifm-color-primary);
+    --docsearch-soft-primary-color: rgba(37, 194, 160, 12%);
+    --docsearch-highlight-color: var(--ifm-color-primary);
+    --docsearch-hit-highlight-color: rgba(37, 194, 160, 12%);
+    --docsearch-focus-color: var(--ifm-color-primary);
+    --docsearch-text-color: var(--ifm-font-color-base);
+    --docsearch-secondary-text-color: #b0b3b8;
+    --docsearch-muted-color: #b0b3b8;
+    --docsearch-icon-color: #b0b3b8;
+    --docsearch-logo-color: #b0b3b8;
+    --docsearch-subtle-color: var(--ifm-toc-border-color);
+    --docsearch-background-color: var(--ifm-toc-border-color);
+    --docsearch-container-background: rgba(0, 0, 0, 65%);
+    --docsearch-modal-background: var(--ifm-background-surface-color);
+    --docsearch-modal-shadow: 0 0 0 1px var(--ifm-toc-border-color), 0 12px 28px rgba(0, 0, 0, 50%);
+    --docsearch-searchbox-background: var(--ifm-background-color);
+    --docsearch-searchbox-focus-background: var(--ifm-background-color);
+    --docsearch-search-button-background: var(--ifm-background-color);
+    --docsearch-hit-color: var(--ifm-font-color-base);
+    --docsearch-hit-background: var(--ifm-background-color);
+    --docsearch-key-background: var(--ifm-toc-border-color);
+    --docsearch-key-color: var(--ifm-font-color-base);
+    --docsearch-footer-background: var(--ifm-background-surface-color);
+    --docsearch-footer-shadow: 0 -1px 0 0 var(--ifm-toc-border-color);
+}
+
+/* Search results page: same look as the dialog, green only marks the matches */
+.search-page-wrapper article h2 {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.search-page-wrapper article h2 a {
+    color: #c8ccd2;
+}
+
+.search-page-wrapper article,
+.search-page-wrapper article .breadcrumbs__item {
+    color: #8f959e;
+}
+
+.search-page-wrapper article h2 a:hover {
+    color: var(--ifm-color-primary);
+    text-decoration: none;
+}
+
+.search-page-wrapper .search-result-match {
+    padding: 0;
+    background: none;
+    color: var(--ifm-color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
