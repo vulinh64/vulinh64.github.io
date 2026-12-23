@@ -123,7 +123,7 @@ article details {
 
 /* A faint tint marks the box; only the icon and title carry strong color */
 .theme-admonition {
-    --admonition-tint: 8%;
+    --admonition-tint: 5%;
     --admonition-accent: color-mix(in srgb, var(--ifm-alert-border-color) 65%, white);
     --ifm-alert-foreground-color: var(--admonition-accent); /* Icon */
 
