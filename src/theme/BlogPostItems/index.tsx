@@ -1,31 +1,28 @@
 import React, {type ReactNode} from 'react';
-import {BlogPostProvider} from '@docusaurus/plugin-content-blog/client';
-import BlogPostItem from '@theme/BlogPostItem';
 import type {Props} from '@theme/BlogPostItems';
-import CustomBlogThumbnail from "../../components/CustomBlogThumbnail";
+import PostCard from "../../components/PostCard";
+import {getThumbnailSrc} from "../../components/commons/thumbnails";
+import styles from './styles.module.css';
 
-export default function BlogPostItems({
-                                          items,
-                                          component: BlogPostItemComponent = BlogPostItem,
-                                      }: Readonly<Props>): ReactNode {
+// Used by the blog list, tag and author pages
+export default function BlogPostItems({items}: Readonly<Props>): ReactNode {
     return (
-        <>
-            {items.map(({content: BlogPostContent}) => {
-                const {frontMatter} = BlogPostContent.metadata;
-
-                return (
-                    <BlogPostProvider
-                        key={BlogPostContent.metadata.permalink}
-                        content={BlogPostContent}>
-                        <BlogPostItemComponent>
-                            <div className={"margin-bottom--lg"}>
-                                <CustomBlogThumbnail filename={frontMatter.thumbnail}/>
-                            </div>
-                            <BlogPostContent/>
-                        </BlogPostItemComponent>
-                    </BlogPostProvider>
-                );
-            })}
-        </>
+        <div className={styles.grid}>
+            {items.map(({content: {metadata}}) => (
+                <PostCard
+                    key={metadata.permalink}
+                    headingAs="h2"
+                    post={{
+                        title: metadata.title,
+                        description: metadata.description,
+                        permalink: metadata.permalink,
+                        date: metadata.date,
+                        tags: metadata.tags,
+                        thumbnail: getThumbnailSrc(metadata.frontMatter.thumbnail as string | undefined),
+                        readingTime: metadata.readingTime,
+                    }}
+                />
+            ))}
+        </div>
     );
 }

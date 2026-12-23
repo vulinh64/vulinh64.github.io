@@ -6,13 +6,13 @@ import {usePluginData} from "@docusaurus/useGlobalData";
 import Heading from "@theme/Heading";
 import Layout from "@theme/Layout";
 import PostCard from "../components/PostCard";
-import {HomepagePost} from "../components/commons/utils";
+import {PostSummary} from "../components/commons/utils";
 import styles from "./index.module.css";
 
 interface HomepagePosts {
-    latest: HomepagePost | null;
-    recent: HomepagePost[];
-    featured: HomepagePost[];
+    latest: PostSummary | null;
+    recent: PostSummary[];
+    featured: PostSummary[];
 }
 
 function Intro(): JSX.Element {
@@ -42,7 +42,23 @@ export default function Home(): JSX.Element {
             <main className={styles.page}>
                 <Intro/>
 
-                {latest && <PostCard post={latest} variant="lead"/>}
+                {latest && (
+                    <section className={styles.section}>
+                        <Heading as="h2" className={styles.sectionHeading}>Latest post</Heading>
+                        <PostCard post={latest} variant="lead"/>
+                    </section>
+                )}
+
+                {featured.length > 0 && (
+                    <section className={styles.section}>
+                        <Heading as="h2" className={styles.sectionHeading}>Featured posts</Heading>
+                        <div className={styles.featured}>
+                            {featured.map((post) => (
+                                <PostCard key={post.permalink} post={post} variant="small"/>
+                            ))}
+                        </div>
+                    </section>
+                )}
 
                 {recent.length > 0 && (
                     <section className={styles.section}>
@@ -53,17 +69,6 @@ export default function Home(): JSX.Element {
                         <Link to="/blog" className="button button--outline button--primary button--lg">
                             View all posts
                         </Link>
-                    </section>
-                )}
-
-                {featured.length > 0 && (
-                    <section className={styles.section}>
-                        <Heading as="h2" className={styles.sectionHeading}>Start here</Heading>
-                        <div className={styles.featured}>
-                            {featured.map((post) => (
-                                <PostCard key={post.permalink} post={post} variant="small"/>
-                            ))}
-                        </div>
                     </section>
                 )}
             </main>

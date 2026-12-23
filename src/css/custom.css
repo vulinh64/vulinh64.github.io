@@ -284,3 +284,12 @@ hr {
 [class*="announcementBar"] .close {
     color: inherit;
 }
+
+/* Lists of post cards: same width as the homepage, no sidebar */
+.blog-list-page main,
+.blog-tags-post-list-page main,
+.blog-authors-posts-page main {
+    flex: 0 1 1080px;
+    max-width: 1080px;
+    margin: 0 auto;
+}

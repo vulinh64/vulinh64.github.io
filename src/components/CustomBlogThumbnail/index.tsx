@@ -1,13 +1,13 @@
 import React from 'react';
 import styles from './styles.module.css';
-import {getThumbnailSrc} from "../commons/utils";
+import {getThumbnailSrc} from "../commons/thumbnails";
 
 interface CustomBlogThumbnailProps {
     filename?: string;
 }
 
 export default function CustomBlogThumbnail({ filename }: CustomBlogThumbnailProps) {
-    const imageUrl = getThumbnailSrc(filename) ?? "/img/no-thumbnail.png";
+    const imageUrl = getThumbnailSrc(filename);
 
     return (
         <div className={styles.thumbnailContainer}>
