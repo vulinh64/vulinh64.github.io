@@ -79,6 +79,14 @@ pre code {
     font-feature-settings: "liga" 0, "calt" 0;
 }
 
+/* Long inline code (image names, URLs) would make small screens scroll sideways */
+@media screen and (max-width: 996px) {
+    :not(pre) > code {
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+}
+
 blockquote {
     border-left: 0.5em solid var(--ifm-color-primary-darker);
     border-top: var(--border-very-thin) solid var(--ifm-toc-border-color);
