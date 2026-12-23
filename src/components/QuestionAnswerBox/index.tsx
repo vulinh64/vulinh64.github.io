@@ -1,50 +1,29 @@
-import React, {ReactElement} from "react";
-import clsx from "clsx";
+import React, {ReactElement, ReactNode} from "react";
 import styles from "./styles.module.css";
 
-type QuestionProps = {
-    children: React.ReactNode;
-};
+interface SlotProps {
+    children: ReactNode;
+}
 
-const Question: React.FC<QuestionProps> = ({children}) => {
-    return <div className={styles.question}>{children}</div>;
-};
+const Question = ({children}: SlotProps) => <>{children}</>;
 
-const Answer: React.FC<QuestionProps> = ({children}) => {
-    return (
-        <div className={styles.answer}>
-            <span>{children}</span> {/* Wrap in span to prevent <p> */}
-        </div>
-    );
-};
+const Answer = ({children}: SlotProps) => <>{children}</>;
 
-type QuestionAnswerBoxProps = {
-    children:
-        | [ReactElement<typeof Question>, ReactElement<typeof Answer>]
-        | [ReactElement<typeof Answer>, ReactElement<typeof Question>]; // allow either order
-};
+interface QuestionAnswerBoxProps {
+    children: ReactNode; // One Question and one Answer, in either order
+}
 
-const QuestionAnswerBox: React.FC<QuestionAnswerBoxProps> = ({
-                                                                 children
-                                                             }) => {
-    const childrenArray = React.Children.toArray(children) as ReactElement[];
-
-    const question = childrenArray.find(
-        (child) => child.type === Question
-    ) as ReactElement<typeof Question> | undefined;
-
-    const answer = childrenArray.find(
-        (child) => child.type === Answer
-    ) as ReactElement<typeof Answer> | undefined;
+/** A collapsible question. Consecutive ones join into a single list. */
+const QuestionAnswerBox = ({children}: QuestionAnswerBoxProps) => {
+    const slots = React.Children.toArray(children) as ReactElement[];
 
     return (
-        <details className={clsx(styles.customDetails, "margin-top--lg", "margin-bottom--lg")}>
-            <summary className={clsx(styles.questionBox)}>
-                <span className={styles.questionIcon}></span>
-                <span className={styles.question}>{question}</span>
+        <details className={styles.item}>
+            <summary className={styles.question}>
+                <span>{slots.find((slot) => slot.type === Question)}</span>
             </summary>
-            <div className={styles.answerContent}>
-                <span className={styles.answer}>{answer}</span>
+            <div className={styles.answer}>
+                {slots.find((slot) => slot.type === Answer)}
             </div>
         </details>
     );
