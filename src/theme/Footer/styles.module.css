@@ -1,0 +1,80 @@
+.footer {
+    border-top: 1px solid var(--ifm-toc-border-color);
+    background-color: var(--ifm-background-surface-color);
+    color: #b0b3b8;
+    font-size: 0.9rem;
+}
+
+/* Same width as the homepage */
+.inner {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 2.5rem 2rem;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 1.5rem;
+}
+
+.name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ifm-font-color-base);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.tagline {
+    max-width: 17rem;
+    margin: 0.75rem 0 0;
+    line-height: 1.7;
+}
+
+.columnTitle {
+    margin: 0 0 0.5rem;
+    color: var(--ifm-font-color-base);
+    font-weight: bold;
+    line-height: 2rem; /* Level with the 32px logo */
+}
+
+.links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer a:not(.name) {
+    color: inherit;
+}
+
+.footer a:hover {
+    color: var(--ifm-color-primary);
+    text-decoration: none;
+}
+
+.bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--ifm-toc-border-color);
+}
+
+@media (max-width: 768px) {
+    .inner {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.75rem 1.5rem;
+        padding-top: 2rem;
+    }
+
+    .brand {
+        grid-column: 1 / -1;
+    }
+
+    .tagline {
+        max-width: none;
+        margin-top: 0.5rem;
+    }
+}

@@ -177,9 +177,34 @@ const config = {
                 ],
             },
             footer: {
-                style: 'dark',
-                links: [],
-                copyright: `Welcome to my blog!`,
+                // Rendered by src/theme/Footer
+                links: [
+                    {
+                        title: 'Read',
+                        items: [
+                            {to: '/blog', label: 'All posts'},
+                            {to: '/blog/archive', label: 'Archive'},
+                            {to: '/blog/tags', label: 'Tags'},
+                        ],
+                    },
+                    {
+                        title: 'Tools',
+                        items: [
+                            {to: '/spring-cron-generator', label: 'Spring cron generator'},
+                            {to: '/tax-calculator', label: 'Tính thuế TNCN'},
+                        ],
+                    },
+                    {
+                        title: 'Follow',
+                        items: [
+                            {href: 'https://github.com/vulinh64', label: 'GitHub'},
+                            {href: 'https://linkedin.com/in/vulinh64', label: 'LinkedIn'},
+                            // pathname:// because the feed is a file, not a page
+                            {to: 'pathname:///blog/rss.xml', label: 'RSS feed'},
+                        ],
+                    },
+                ],
+                copyright: `© ${new Date().getFullYear()} Vu Linh Java`,
             },
             prism: {
                 theme: prismThemes.vsLight,
