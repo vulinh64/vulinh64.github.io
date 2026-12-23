@@ -26,11 +26,7 @@ For proof-of-concept projects, quick demos, or anything that sits comfortably wi
 
 Which brings us to the statement. You've heard it. Probably from a non-tech manager in a quarterly meeting, delivered with the confidence of someone who just discovered ChatGPT last Tuesday:
 
-:::danger
-
-*Learning to code is dead. Just learn to use AI instead.*
-
-:::
+> *Learning to code is dead. Just learn to use AI instead.*
 
 Ah yes. The "just" did a lot of heavy lifting there, didn't it?
 
