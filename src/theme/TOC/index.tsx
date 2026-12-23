@@ -3,6 +3,8 @@ import clsx from 'clsx';
 import TOCItems from '@theme/TOCItems';
 import type {Props} from '@theme/TOC';
 
+import PanelToggle from '../../components/PanelToggle';
+import useHideable from '../../components/PanelToggle/useHideable';
 import styles from './styles.module.css';
 
 // =============================================================================
@@ -16,6 +18,8 @@ const EARLY_TRIGGER_OFFSET = 150; // Spaces above first H2
 // CSS class names for TOC links
 const TOC_LINK_BASE_CLASS = 'table-of-contents__link toc-highlight';
 const TOC_LINK_ACTIVE_CLASS = 'table-of-contents__link--active';
+
+const DESKTOP_PANEL_ID = 'table-of-contents';
 
 // =============================================================================
 // ICON COMPONENTS
@@ -237,6 +241,7 @@ const MobileNavigationMenu: React.FC<MobileNavigationMenuProps> = ({
 export default function TOC({className, ...tocProps}: Props): ReactNode {
     // State management
     const [isMobileMenuVisible, setIsMobileMenuVisible] = useState(false);
+    const [isDesktopTocHidden, toggleDesktopToc] = useHideable('contents');
 
     // Custom hooks
     const isMobileViewport = useMobileViewport();
@@ -264,16 +269,26 @@ export default function TOC({className, ...tocProps}: Props): ReactNode {
     return (
         <>
             {/* Desktop TOC - Traditional sticky sidebar */}
-            <div className={clsx(
-                styles.desktopTableOfContents,
-                'thin-scrollbar',
-                className
-            )}>
-                <TOCItems
-                    {...tocProps}
-                    linkClassName={TOC_LINK_BASE_CLASS}
-                    linkActiveClassName={TOC_LINK_ACTIVE_CLASS}
-                />
+            <div className={clsx(styles.desktopTableOfContents, className)}>
+                <div className={styles.desktopHeader}>
+                    <PanelToggle
+                        subject="table of contents"
+                        panelId={DESKTOP_PANEL_ID}
+                        hidden={isDesktopTocHidden}
+                        onToggle={toggleDesktopToc}
+                        side="top"
+                    />
+                    On this page
+                </div>
+                <div className={styles.desktopViewport}>
+                    <div id={DESKTOP_PANEL_ID} className={clsx(styles.desktopPanel, 'thin-scrollbar')}>
+                        <TOCItems
+                            {...tocProps}
+                            linkClassName={TOC_LINK_BASE_CLASS}
+                            linkActiveClassName={TOC_LINK_ACTIVE_CLASS}
+                        />
+                    </div>
+                </div>
             </div>
 
             {/* Mobile TOC - Floating button with slide-out menu */}

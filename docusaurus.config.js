@@ -44,10 +44,10 @@ const config = {
 
     headTags: [
         {
-            // Keeps "Recent Posts" hidden across pages, see src/theme/BlogSidebar/Desktop
+            // Restores hidden side panels, see src/components/PanelToggle/useHideable.ts
             tagName: 'script',
             attributes: {},
-            innerHTML: "try{if(localStorage.getItem('recent-posts')==='hidden')document.documentElement.dataset.recentPosts='hidden'}catch(e){}",
+            innerHTML: "try{['recent-posts','contents'].forEach(function(n){if(localStorage.getItem(n)==='hidden')document.documentElement.setAttribute('data-'+n,'hidden')})}catch(e){}",
         },
     ],
 
