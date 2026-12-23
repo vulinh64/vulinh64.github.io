@@ -1,0 +1,33 @@
+/* Its own surface, like the cards, so it doesn't read as the article's last line */
+.postFooter {
+    margin-top: 4rem;
+    padding: 0.875rem 1.25rem;
+    border: 1px solid var(--ifm-toc-border-color);
+    border-radius: 0.5rem;
+    background-color: var(--ifm-background-surface-color);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+}
+
+.edit {
+    margin-left: auto;
+    font-size: 0.9rem;
+}
+
+.edit a {
+    color: #b0b3b8;
+}
+
+.edit a:hover {
+    color: var(--ifm-color-primary);
+    text-decoration: none;
+}
+
+@media (max-width: 576px) {
+    .edit {
+        margin-left: 0;
+    }
+}

@@ -3,6 +3,7 @@ import clsx from "clsx";
 import Link from "@docusaurus/Link";
 import Heading from "@theme/Heading";
 import {PostSummary} from "../commons/utils";
+import TagList from "../TagList";
 import styles from "./styles.module.css";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
@@ -47,15 +48,7 @@ export default function PostCard({post, variant = "normal", headingAs = "h3"}: P
                 </Heading>
             </div>
             <p className={styles.description}>{description}</p>
-            {!isSmall && tags.length > 0 && (
-                <ul className={styles.tags} aria-label="Tags">
-                    {tags.map((tag) => (
-                        <li key={tag.permalink}>
-                            <Link to={tag.permalink} className={styles.tag}>{tag.label}</Link>
-                        </li>
-                    ))}
-                </ul>
-            )}
+            {!isSmall && tags.length > 0 && <TagList tags={tags} className={styles.footer}/>}
         </article>
     );
 }

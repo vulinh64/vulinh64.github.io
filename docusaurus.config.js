@@ -42,6 +42,15 @@ const config = {
 
     onBrokenLinks: 'throw',
 
+    headTags: [
+        {
+            // Keeps "Recent Posts" hidden across pages, see src/theme/BlogSidebar/Desktop
+            tagName: 'script',
+            attributes: {},
+            innerHTML: "try{if(localStorage.getItem('recent-posts')==='hidden')document.documentElement.dataset.recentPosts='hidden'}catch(e){}",
+        },
+    ],
+
     // Even if you don't use internationalization, you can use this field to set
     // useful metadata like html lang. For example, if your site is Chinese, you
     // may want to replace "en" with "zh-Hans".

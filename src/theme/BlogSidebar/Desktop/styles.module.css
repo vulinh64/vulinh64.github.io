@@ -1,0 +1,125 @@
+.sticky {
+    --sidebar-top: calc(var(--ifm-navbar-height) + 2rem);
+
+    position: sticky;
+    top: var(--sidebar-top);
+}
+
+/* Stays in place while the panel slides away beneath it */
+.toggle {
+    position: absolute;
+    top: 0;
+    left: -0.5rem; /* Lines the icon up with the list below */
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: #b0b3b8;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.toggle:hover {
+    background-color: var(--ifm-hover-overlay);
+    color: var(--ifm-color-primary);
+}
+
+.toggle:focus-visible {
+    outline: 2px solid var(--ifm-color-primary);
+}
+
+.panel {
+    max-height: calc(100vh - var(--sidebar-top));
+    overflow-y: auto;
+    padding-right: 1rem;
+    border-right: 1px solid var(--ifm-toc-border-color); /* Mirrors the table of contents */
+}
+
+.title {
+    margin-bottom: 1rem;
+    padding-left: 2.25rem; /* Room for the button */
+    font-size: var(--ifm-h3-font-size);
+    font-weight: var(--ifm-font-weight-bold);
+    line-height: 2.25rem;
+}
+
+.year {
+    margin-top: 1.6rem;
+    margin-bottom: 0.4rem;
+}
+
+.list {
+    font-size: 0.9rem;
+}
+
+.item {
+    margin-top: 0.7rem;
+}
+
+.link {
+    display: block;
+    color: #b0b3b8; /* Quieter than the article */
+}
+
+.link:hover {
+    color: var(--ifm-font-color-base);
+    text-decoration: none;
+}
+
+.linkActive {
+    color: var(--ifm-color-primary) !important;
+}
+
+@media (max-width: 996px) {
+    .sticky {
+        display: none;
+    }
+}
+
+@media (min-width: 997px) {
+    .panel,
+    .aside ~ * {
+        --slide: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .panel {
+        transition: transform var(--slide), opacity 0.25s ease, visibility 0s;
+    }
+
+    /* The article and its table of contents */
+    .aside ~ * {
+        transition: transform var(--slide);
+    }
+
+    :global(html[data-recent-posts='hidden']) .panel {
+        visibility: hidden; /* Also takes the links out of the Tab order */
+        opacity: 0;
+        transform: translateX(-100%);
+        transition: transform var(--slide), opacity 0.25s ease, visibility 0s 0.35s;
+    }
+
+    /*
+     * Of 12 columns the list takes 3, the article 7 and the contents 2. Moving left
+     * by half a column centers the article. Percentages are of the element's own width.
+     */
+    :global(html[data-recent-posts='hidden']) .aside ~ main {
+        transform: translateX(calc(-100% * 0.5 / 7));
+    }
+
+    :global(html[data-recent-posts='hidden']) .aside ~ :global(.col--2) {
+        transform: translateX(calc(-100% * 0.5 / 2));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel,
+    .aside ~ * {
+        transition: none !important;
+    }
+}

@@ -130,40 +130,20 @@
     color: var(--post-card-muted);
 }
 
-/* Footer: tags only, set apart from the text above */
-.tags {
+/* Tags only, set apart from the text above */
+.card .footer {
     position: relative; /* Keeps tags clickable above the stretched link */
     z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
     padding: 0.875rem 1.25rem;
     border-top: 1px solid var(--ifm-toc-border-color);
-    list-style: none;
     pointer-events: none; /* Gaps between tags still open the post */
 }
 
-.lead .tags {
-    padding: 1rem 0 0;
-    border-top: 0;
-}
-
-.tags li {
-    margin: 0;
-    line-height: 1.5;
-}
-
-.tag {
-    display: block;
-    padding: 0.1rem 0.7rem;
-    border-radius: 1rem;
-    background-color: rgba(37, 194, 160, 12%);
-    font-size: 0.85rem;
+.footer a {
     pointer-events: auto;
 }
 
-.tag:hover {
-    background-color: rgba(37, 194, 160, 25%);
-    text-decoration: none;
+.lead .footer {
+    padding: 1rem 0 0;
+    border-top: 0;
 }

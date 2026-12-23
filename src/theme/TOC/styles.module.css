@@ -3,6 +3,8 @@
    ============================================================================= */
 
 .desktopTableOfContents {
+    --ifm-toc-link-color: #b0b3b8; /* Quieter than the article, like Recent Posts */
+
     max-height: calc(100vh - (var(--ifm-navbar-height) + 2rem));
     overflow-y: auto;
     position: sticky;
