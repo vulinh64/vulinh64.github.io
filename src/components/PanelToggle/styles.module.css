@@ -20,5 +20,5 @@
 }
 
 .toggle:focus-visible {
-    outline: 2px solid var(--ifm-color-primary);
+    outline: 0.125rem solid var(--ifm-color-primary);
 }

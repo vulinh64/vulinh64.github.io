@@ -55,7 +55,7 @@
     --ifm-font-family-base: "Noto Sans", "Open Sans", "Noto Color Emoji", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
     --admonition-margin-vertical: 2.5em;
     --border-very-thin: 0.001em;
-    --ifm-container-width-xl: 1500px;
+    --ifm-container-width-xl: 93.75rem;
     --border-hover-transition: border-color 1s ease;
 }
 
@@ -91,8 +91,8 @@ pre code {
 blockquote {
     margin: 1.75em 0;
     padding: 0.15em 0 0.15em 1.25em;
-    border-left: 3px solid var(--ifm-color-primary-darker);
-    border-radius: 2px;
+    border-left: 0.1875rem solid var(--ifm-color-primary-darker);
+    border-radius: 0.125rem;
     color: inherit;
 }
 
@@ -130,7 +130,7 @@ article details {
     margin-top: var(--admonition-margin-vertical);
     margin-bottom: var(--admonition-margin-vertical);
     border: 0;
-    border-left: 4px solid var(--ifm-alert-border-color);
+    border-left: 0.25rem solid var(--ifm-alert-border-color);
     box-shadow: none;
     background-color: color-mix(in srgb, var(--ifm-alert-border-color) var(--admonition-tint), transparent);
     color: var(--ifm-font-color-base);
@@ -155,8 +155,8 @@ h3 a[target='_blank']:before {
 }
 
 a :not(.navbar_item)[target='_blank']:before {
-    width: 16px;
-    height: 16px;
+    width: 1rem;
+    height: 1rem;
 }
 
 h2 a[target='_blank']:before {
@@ -279,8 +279,8 @@ hr {
 .blog-list-page main,
 .blog-tags-post-list-page main,
 .blog-authors-posts-page main {
-    flex: 0 1 1080px;
-    max-width: 1080px;
+    flex: 0 1 67.5rem;
+    max-width: 67.5rem;
     margin: 0 auto;
 }
 
@@ -303,7 +303,7 @@ html[data-theme='dark']:root {
     --docsearch-background-color: var(--ifm-toc-border-color);
     --docsearch-container-background: rgba(0, 0, 0, 65%);
     --docsearch-modal-background: var(--ifm-background-surface-color);
-    --docsearch-modal-shadow: 0 0 0 1px var(--ifm-toc-border-color), 0 12px 28px rgba(0, 0, 0, 50%);
+    --docsearch-modal-shadow: 0 0 0 0.0625rem var(--ifm-toc-border-color), 0 0.75rem 1.75rem rgba(0, 0, 0, 50%);
     --docsearch-searchbox-background: var(--ifm-background-color);
     --docsearch-searchbox-focus-background: var(--ifm-background-color);
     --docsearch-search-button-background: var(--ifm-background-color);
@@ -312,7 +312,7 @@ html[data-theme='dark']:root {
     --docsearch-key-background: var(--ifm-toc-border-color);
     --docsearch-key-color: var(--ifm-font-color-base);
     --docsearch-footer-background: var(--ifm-background-surface-color);
-    --docsearch-footer-shadow: 0 -1px 0 0 var(--ifm-toc-border-color);
+    --docsearch-footer-shadow: 0 -0.0625rem 0 0 var(--ifm-toc-border-color);
 }
 
 /* Search results page: same look as the dialog, green only marks the matches */

@@ -4,7 +4,7 @@
     flex-direction: column;
     align-items: flex-start;
     padding: 1.25rem;
-    border: 1px solid var(--ifm-toc-border-color);
+    border: 0.0625rem solid var(--ifm-toc-border-color);
     border-radius: 0.5rem;
     background-color: var(--ifm-background-surface-color);
     color: var(--ifm-font-color-base);
@@ -17,8 +17,8 @@
 }
 
 .card:focus-visible {
-    outline: 2px solid var(--ifm-color-primary);
-    outline-offset: 2px;
+    outline: 0.125rem solid var(--ifm-color-primary);
+    outline-offset: 0.125rem;
 }
 
 .name {

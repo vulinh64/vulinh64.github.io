@@ -17,7 +17,6 @@
     max-height: calc(100vh - var(--sidebar-top));
     overflow-y: auto;
     padding-right: 1rem;
-    border-right: 1px solid var(--ifm-toc-border-color); /* Mirrors the table of contents */
 }
 
 .title {

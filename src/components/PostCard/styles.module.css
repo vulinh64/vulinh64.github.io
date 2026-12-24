@@ -16,7 +16,7 @@
     grid-template-rows: subgrid;
     grid-row: span 4;
     row-gap: 0;
-    border: 1px solid var(--ifm-toc-border-color);
+    border: 0.0625rem solid var(--ifm-toc-border-color);
     border-radius: 0.5rem;
     overflow: hidden;
     background-color: var(--ifm-background-surface-color);
@@ -94,8 +94,8 @@
 }
 
 .link:focus-visible::after {
-    outline: 2px solid var(--ifm-color-primary);
-    outline-offset: -2px;
+    outline: 0.125rem solid var(--ifm-color-primary);
+    outline-offset: -0.125rem;
 }
 
 /* No inner padding on the lead card, so keep the outline off its text */
@@ -106,7 +106,7 @@
 .description {
     margin: 0 1.25rem;
     padding: 1rem 0 1.25rem;
-    border-top: 1px solid var(--ifm-toc-border-color);
+    border-top: 0.0625rem solid var(--ifm-toc-border-color);
     line-height: 1.75;
     color: var(--post-card-muted);
 }
@@ -135,7 +135,7 @@
     position: relative; /* Keeps tags clickable above the stretched link */
     z-index: 1;
     padding: 0.875rem 1.25rem;
-    border-top: 1px solid var(--ifm-toc-border-color);
+    border-top: 0.0625rem solid var(--ifm-toc-border-color);
     pointer-events: none; /* Gaps between tags still open the post */
 }
 

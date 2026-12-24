@@ -9,7 +9,7 @@
 
 /* Keyboard focus brings it back */
 .hidden:not(:focus-within) {
-    transform: translateY(calc(100% + var(--floating-gap) + 2px));
+    transform: translateY(calc(100% + var(--floating-gap) + 0.125rem));
 }
 
 /* The article scrolls beneath the links */
@@ -27,7 +27,7 @@
 
 /* Marks where the links rest */
 .end {
-    height: 1px;
+    height: 0.0625rem;
 }
 
 @media (max-width: 996px) {

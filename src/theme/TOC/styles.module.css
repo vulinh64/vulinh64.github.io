@@ -288,7 +288,7 @@
 @media (min-width: 481px) and (max-width: 996px) {
     .floatingTocButton {
         /* Keep button within content bounds on wider mobile screens */
-        right: max(1rem, calc((100vw - min(1200px, 90vw)) / 2 + 1rem));
+        right: max(1rem, calc((100vw - min(75rem, 90vw)) / 2 + 1rem));
     }
 }
 

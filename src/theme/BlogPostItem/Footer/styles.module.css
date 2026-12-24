@@ -2,7 +2,7 @@
 .postFooter {
     margin-top: 4rem;
     padding: 0.875rem 1.25rem;
-    border: 1px solid var(--ifm-toc-border-color);
+    border: 0.0625rem solid var(--ifm-toc-border-color);
     border-radius: 0.5rem;
     background-color: var(--ifm-background-surface-color);
     display: flex;
