@@ -114,13 +114,13 @@ To be fair: if you called `toCharArray()`, you almost certainly intend to modify
 
 :::
 
-### The Enum Cautionary Tale
-
-If you want a more visceral illustration of what mutable backing arrays can do in the wrong hands, look no further than `Enum.values()`. Every call to `values()` on an enum also returns a defensive copy of its backing array. Why? Because if the original array were returned directly, nothing would stop someone from mutating it, corrupting the enum's state, and causing the kind of chaos that makes senior developers stare blankly at walls.
-
 <details>
 
-<summary>You can destroy your carefully guarded app for yourself!</summary>
+<summary>Enum Cautionary Tale</summary>
+
+You can destroy your carefully guarded app for yourself!
+
+If you want a more visceral illustration of what mutable backing arrays can do in the wrong hands, look no further than `Enum.values()`. Every call to `values()` on an enum also returns a defensive copy of its backing array. Why? Because if the original array were returned directly, nothing would stop someone from mutating it, corrupting the enum's state, and causing the kind of chaos that makes senior developers stare blankly at walls.
 
 In fact, you can demonstrate this rather conclusively with the following code. Add this to your toolbox of "things to never run in production but very satisfying to run in a demo":
 
@@ -151,15 +151,19 @@ public static void main(String[] args) throws IllegalAccessException {
 }
 ```
 
-At least on an Oracle JDK 17 build, you have just set the first enum constant to `null` for the remainder of the JVM session. All subsequent calls to `values()` will now return a defensive copy of your newly corrupted array. Anything that relied on that constant being non-null will now behave in creative and horrifying ways. Tell your friends.
+At least on an Oracle JDK 17 build, you have just set the first enum constant to `null` for the remainder of the JVM session. All subsequent calls to `values()` will now return a defensive copy of your newly corrupted array. Anything that relied on that constant being non-null will now behave in creative and horrifying ways.
+
+The point is: if even the mighty `enum`, one of Java's most guarded constructs, is vulnerable to low-level array manipulation, that gives you a very clear picture of just how mutable those backing arrays really are.
+
+Tell your friends.
 
 </details>
 
-The point is: if even the mighty `enum`, one of Java's most guarded constructs, is vulnerable to low-level array manipulation, that gives you a very clear picture of just how mutable those backing arrays really are.
+So, what happens if someone gets a hold of the actual array?
     
 <details>
 
-<summary>What happens if someone gets a hold of the actual array?</summary>
+<summary>Only bad things, nothing good!</summary>
 
 The consequences of a String's internal array being corrupted are not merely inconvenient. They include:
 
