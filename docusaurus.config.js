@@ -125,6 +125,7 @@ const config = {
             }],
             image: 'img/icon.png',
             navbar: {
+                hideOnScroll: true,
                 title: 'Vu Linh Java',
                 logo: {
                     alt: 'corrupted-sekiro',

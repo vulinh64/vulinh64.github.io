@@ -1,0 +1,47 @@
+.floating {
+    --floating-gap: 1rem;
+
+    position: sticky;
+    bottom: var(--floating-gap);
+    z-index: 1; /* Above the article, below the navbar */
+    transition: transform var(--ifm-transition-fast) ease; /* Same as the navbar */
+}
+
+/* Keyboard focus brings it back */
+.hidden:not(:focus-within) {
+    transform: translateY(calc(100% + var(--floating-gap) + 2px));
+}
+
+/* The article scrolls beneath the links */
+.floating :global(.pagination-nav__link) {
+    background-color: var(--ifm-background-color);
+}
+
+/* Long titles would cover too much of the article */
+.floating :global(.pagination-nav__label) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* Marks where the links rest */
+.end {
+    height: 1px;
+}
+
+@media (max-width: 996px) {
+    .floating :global(.pagination-nav__link) {
+        padding: 0.6rem 0.75rem;
+    }
+
+    .floating :global(.pagination-nav__label) {
+        font-size: 0.875rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating {
+        transition: none;
+    }
+}

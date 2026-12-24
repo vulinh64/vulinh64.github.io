@@ -14,6 +14,7 @@ import styles from './styles.module.css';
 const MOBILE_BREAKPOINT_PX = 996; // Match Docusaurus default breakpoint
 const HEADING_LEVEL_H2 = 2; // Only show H2 headings on mobile for cleaner navigation
 const EARLY_TRIGGER_OFFSET = 150; // Spaces above first H2
+const TOC_BUTTON_CLEARANCE_PX = 64; // Below the navbar: the floating button's 1rem offset, 2rem height, 1rem gap
 
 // CSS class names for TOC links
 const TOC_LINK_BASE_CLASS = 'table-of-contents__link toc-highlight';
@@ -92,11 +93,12 @@ const useMobileViewport = () => {
 };
 
 /**
- * Hook to detect when user is approaching the first H2 heading
- * Shows TOC button 1-2 lines before reaching the H2
+ * Hook to detect when the user is within the article
+ * Shows TOC button 1-2 lines before reaching the first H2, and hides it again
+ * when the links to the newer and older posts would slide beneath it
  */
-const useScrollPastFirstH2 = () => {
-    const [hasScrolledPastFirstH2, setHasScrolledPastFirstH2] = useState(false);
+const useWithinArticle = () => {
+    const [isWithinArticle, setIsWithinArticle] = useState(false);
 
     useEffect(() => {
         const checkScrollPosition = () => {
@@ -105,7 +107,7 @@ const useScrollPastFirstH2 = () => {
 
             if (!firstH2) {
                 // If no H2 exists, don't show the button
-                setHasScrolledPastFirstH2(false);
+                setIsWithinArticle(false);
                 return;
             }
 
@@ -117,7 +119,15 @@ const useScrollPastFirstH2 = () => {
 
             // Calculate early trigger point (1-2 lines before the H2)
             // Show button when H2 is approaching the trigger point from below
-            setHasScrolledPastFirstH2(rect.top <= navbarHeightPx + EARLY_TRIGGER_OFFSET);
+            const isPastFirstH2 = rect.top <= navbarHeightPx + EARLY_TRIGGER_OFFSET;
+
+            const postLinks = document.querySelector('.pagination-nav');
+            // Measured, because --ifm-navbar-height is in rem
+            const navbarBottom = document.querySelector<HTMLElement>('.navbar')?.offsetHeight ?? 0;
+            const isAtPostLinks = postLinks !== null &&
+                postLinks.getBoundingClientRect().top <= navbarBottom + TOC_BUTTON_CLEARANCE_PX;
+
+            setIsWithinArticle(isPastFirstH2 && !isAtPostLinks);
         };
 
         // Check initial position
@@ -140,7 +150,7 @@ const useScrollPastFirstH2 = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    return hasScrolledPastFirstH2;
+    return isWithinArticle;
 };
 
 // =============================================================================
@@ -245,7 +255,7 @@ export default function TOC({className, ...tocProps}: Props): ReactNode {
 
     // Custom hooks
     const isMobileViewport = useMobileViewport();
-    const hasScrolledPastFirstH2 = useScrollPastFirstH2();
+    const isWithinArticle = useWithinArticle();
 
     // Data processing
     const h2HeadingsOnly = tocProps.toc?.filter(
@@ -255,7 +265,7 @@ export default function TOC({className, ...tocProps}: Props): ReactNode {
     // Conditional rendering logic - now includes scroll check
     const shouldShowMobileTOC = isMobileViewport &&
         h2HeadingsOnly.length > 0 &&
-        hasScrolledPastFirstH2;
+        isWithinArticle;
 
     // Event handlers
     const handleToggleMobileMenu = useCallback(() => {
