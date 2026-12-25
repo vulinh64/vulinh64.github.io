@@ -5,7 +5,6 @@ authors: [ vulinh64 ]
 tags: [ java, rant, ai ]
 description: Logging carefully and responsibly!
 image: ./thumbnails/2026-03-27-dont-skip-leg-day-dont-skip-basic.png
-thumbnail: 2026-03-27-dont-skip-leg-day-dont-skip-basic.png
 ---
 
 The A.I. storm is approaching, provoking dread and fear in isolation!

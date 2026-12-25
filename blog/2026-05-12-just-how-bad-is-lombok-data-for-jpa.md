@@ -5,7 +5,6 @@ authors: [ vulinh64 ]
 tags: [ java, jpa, lombok ]
 description: "We ran the experiments so you don't have to. Spoiler: it's worse than you think."
 image: ./thumbnails/2026-05-12-just-how-bad-is-lombok-data-for-jpa.png
-thumbnail: 2026-05-12-just-how-bad-is-lombok-data-for-jpa.png
 ---
 
 You've been warned. You've read the theory. Maybe you even read my [previous article](./2026-05-08-how-to-jpa-entity-equals-and-hashcode.md) about why `equals()` and `hashCode()` are so treacherous on JPA entities.

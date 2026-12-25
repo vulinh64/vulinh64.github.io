@@ -5,7 +5,6 @@ authors: [ vulinh64 ]
 tags: [ java, spring boot ]
 description: Don't annotate irresponsibly!
 image: ./thumbnails/2026-03-13-how-to-use-aop-annotations-correctly.png
-thumbnail: 2026-03-13-how-to-use-aop-annotations-correctly.png
 ---
 
 import Tabs from '@theme/Tabs';

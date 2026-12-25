@@ -5,7 +5,6 @@ authors: [ vulinh64 ]
 tags: [ java ]
 description: Fast or slow?
 image: ./thumbnails/2026-01-02-what-is-synchronized.png
-thumbnail: 2026-01-02-what-is-synchronized.png
 ---
 
 import Tabs from '@theme/Tabs';

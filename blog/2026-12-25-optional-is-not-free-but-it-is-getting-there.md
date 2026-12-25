@@ -4,9 +4,7 @@ title: Optional Is Not Free, But It Is Getting There
 authors: [ vulinh64 ]
 tags: [ java ]
 description: I said the JVM could not optimize Optional chains away. Then I measured it.
-# TODO: uncomment both lines once the thumbnail is in blog/thumbnails
-# image: ./thumbnails/2026-12-25-optional-is-not-free-but-it-is-getting-there.png
-# thumbnail: 2026-12-25-optional-is-not-free-but-it-is-getting-there.png
+image: ./thumbnails/2026-12-25-optional-is-not-free-but-it-is-getting-there.png
 ---
 
 import Tabs from '@theme/Tabs';

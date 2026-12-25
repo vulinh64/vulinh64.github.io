@@ -4,6 +4,7 @@ import Link from "@docusaurus/Link";
 import Heading from "@theme/Heading";
 import {PostSummary} from "../commons/utils";
 import TagList from "../TagList";
+import Thumbnail from "../Thumbnail";
 import styles from "./styles.module.css";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
@@ -26,16 +27,7 @@ export default function PostCard({post, variant = "normal", headingAs = "h3"}: P
 
     return (
         <article className={clsx(styles.card, styles[variant])}>
-            {/* Decorative: the title right below says the same thing */}
-            <img
-                src={thumbnail}
-                alt=""
-                width={960}
-                height={270}
-                loading={isLead ? "eager" : "lazy"}
-                fetchPriority={isLead ? "high" : undefined}
-                className={styles.artwork}
-            />
+            <Thumbnail src={thumbnail} isPriority={isLead} className={styles.artwork}/>
             <div className={styles.header}>
                 {!isSmall && (
                     <p className={styles.meta}>

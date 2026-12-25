@@ -5,7 +5,6 @@ authors: [ vulinh64 ]
 tags: [ java ]
 description: Are you sure what you know about String is correct?
 image: ./thumbnails/2026-08-15-string-immutability-hiccups.png
-thumbnail: 2026-08-15-string-immutability-hiccups.png
 ---
 
 import YoutubePlayer from '@site/src/components/YoutubePlayer/YoutubePlayer';

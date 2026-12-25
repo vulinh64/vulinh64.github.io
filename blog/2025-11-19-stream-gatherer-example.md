@@ -4,7 +4,6 @@ title: JDK 25's Stream Gatherer Example
 authors: [ vulinh64 ]
 tags: [ java, jdk25 ]
 description: A simple example of how to use Stream Gatherer
-thumbnail: 2025-11-19-stream-gatherer-example.png
 image: ./thumbnails/2025-11-19-stream-gatherer-example.png
 ---
 

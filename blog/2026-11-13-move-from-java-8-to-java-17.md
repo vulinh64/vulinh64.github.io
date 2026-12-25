@@ -5,7 +5,6 @@ authors: [ vulinh64 ]
 tags: [ java ]
 description: Why staying means risk
 image: ./thumbnails/2026-11-13-move-from-java-8-to-java-17.png
-thumbnail: 2026-11-13-move-from-java-8-to-java-17.png
 ---
 
 Still running Java 8 in 2026? Your dependency upgrade path deserves a closer look.

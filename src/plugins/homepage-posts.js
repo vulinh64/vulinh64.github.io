@@ -16,7 +16,7 @@ function toPostSummary({metadata}) {
         permalink,
         date: new Date(date).toISOString(),
         tags: tags.map(({label, permalink}) => ({label, permalink})),
-        thumbnail: getThumbnailSrc(frontMatter.thumbnail),
+        thumbnail: getThumbnailSrc(frontMatter.image),
         readingTime,
     };
 }

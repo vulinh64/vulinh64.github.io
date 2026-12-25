@@ -4,7 +4,6 @@ title: Java's Funny Comments In Various Libraries (Part 2)
 authors: [vulinh64]
 tags: [java]
 description: Funny comments written by very normal human beings who definitely weren't losing their sanity while coding (continued)
-thumbnail: 2025-08-20-funny-java-comments-2.png
 image: ./thumbnails/2025-08-20-funny-java-comments-2.png
 ---
 

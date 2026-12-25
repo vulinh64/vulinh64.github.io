@@ -4,7 +4,6 @@ title: A Quick Guide on Spring Boot Exception Handler
 authors: [ vulinh64 ]
 tags: [ java, spring boot ]
 description: A short introduction on how to handle exceptions for requests in Spring Boot
-thumbnail: 2025-12-22-spring-boot-exception-handler.png
 image: ./thumbnails/2025-12-22-spring-boot-exception-handler.png
 ---
 

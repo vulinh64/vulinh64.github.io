@@ -5,7 +5,6 @@ authors: [vulinh64]
 tags: [java ]
 description: Don't shoot yourself in the foot (or your teammates)!
 image: ./thumbnails/2025-08-22-java-coding-tips-and-tricks.png
-thumbnail: 2025-08-22-java-coding-tips-and-tricks.png
 featured: true
 ---
 

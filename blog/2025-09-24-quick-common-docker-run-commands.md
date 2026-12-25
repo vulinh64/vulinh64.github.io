@@ -4,7 +4,6 @@ title: Quick Common Docker Run Commands
 authors: [ vulinh64 ]
 tags: [ docker ]
 description: Quick commonly used Docker run commands
-thumbnail: 2025-09-24-quick-common-docker-run-commands.png
 featured: true
 image: ./thumbnails/2025-09-24-quick-common-docker-run-commands.png
 ---

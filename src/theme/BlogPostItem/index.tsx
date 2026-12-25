@@ -25,7 +25,7 @@ export default function BlogPostItem({children, className}: BlogPostItemProps) {
 
     const {
         metadata: {
-            frontMatter: {slug, title, comment, thumbnail},
+            frontMatter: {slug, title, comment, image},
         },
     } = useBlogPost();
 
@@ -41,7 +41,7 @@ export default function BlogPostItem({children, className}: BlogPostItemProps) {
             <BlogPostItemContent>
                 {!containerClassName &&
                     <div className={"margin-bottom--lg"}>
-                        <CustomBlogThumbnail filename={thumbnail}/>
+                        <CustomBlogThumbnail image={image}/>
                     </div>}
                 {children}
             </BlogPostItemContent>

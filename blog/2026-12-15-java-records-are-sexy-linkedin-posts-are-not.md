@@ -5,7 +5,6 @@ authors: [ vulinh64 ]
 tags: [ java ]
 description: Stop reading those LinkedIn posts and get your stuff together
 image: ./thumbnails/2026-12-15-java-records-are-sexy-linkedin-posts-are-not.png
-thumbnail: 2026-12-15-java-records-are-sexy-linkedin-posts-are-not.png
 ---
 
 Java Records are cool. But not because LinkedIn said so.

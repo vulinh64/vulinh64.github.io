@@ -5,7 +5,6 @@ authors: [ vulinh64 ]
 tags: [ java, jpa ]
 description: JPA entities are rebellious
 image: ./thumbnails/2026-05-08-how-to-jpa-entity-equals-and-hashcode.png
-thumbnail: 2026-05-08-how-to-jpa-entity-equals-and-hashcode.png
 ---
 
 Sometimes, you wonder why JPA entities are a very different beast type in the large world of Java.

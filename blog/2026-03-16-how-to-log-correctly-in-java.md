@@ -5,7 +5,6 @@ authors: [ vulinh64 ]
 tags: [ java, spring boot ]
 description: Logging carefully and responsibly!
 image: ./thumbnails/2026-03-16-how-to-log-correctly-in-java.png
-thumbnail: 2026-03-16-how-to-log-correctly-in-java.png
 ---
 
 Today's lesson: logging. I know, I know. "*It's just printing stuff.*" Sure. And a forest fire is "*just a candle*". Let's talk.

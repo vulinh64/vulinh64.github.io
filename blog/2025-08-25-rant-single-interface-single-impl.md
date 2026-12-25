@@ -4,7 +4,6 @@ title: 'Rant: Single Interface and Single Implementation Boogaloo'
 authors: [vulinh64]
 tags: [java, rant]
 description: Why pollute your codebase?
-thumbnail: 2025-08-25-rant-single-interface-single-impl.png
 image: ./thumbnails/2025-08-25-rant-single-interface-single-impl.png
 ---
 

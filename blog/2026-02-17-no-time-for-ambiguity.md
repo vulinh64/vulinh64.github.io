@@ -5,7 +5,6 @@ authors: [ vulinh64 ]
 tags: [ java ]
 description: DST madness incoming!
 image: ./thumbnails/2026-02-17-no-time-for-ambiguity.png
-thumbnail: 2026-02-17-no-time-for-ambiguity.png
 ---
 
 import { CJK } from '@site/src/components/CJK/cjk.tsx';

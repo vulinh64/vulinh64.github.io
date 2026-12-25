@@ -18,7 +18,7 @@ export default function BlogPostItems({items}: Readonly<Props>): ReactNode {
                         permalink: metadata.permalink,
                         date: metadata.date,
                         tags: metadata.tags,
-                        thumbnail: getThumbnailSrc(metadata.frontMatter.thumbnail as string | undefined),
+                        thumbnail: getThumbnailSrc(metadata.frontMatter.image),
                         readingTime: metadata.readingTime,
                     }}
                 />

@@ -5,7 +5,6 @@ authors: [ vulinh64 ]
 tags: [ java ]
 description: Focusing on writing good readable code first!
 image: ./thumbnails/2026-12-22-write-good-code-and-jvm-god-will-bless-you.png
-thumbnail: 2026-12-22-write-good-code-and-jvm-god-will-bless-you.png
 ---
 
 Sometimes, you shouldn't try to make your code "optimized" at the cost of your readability!
@@ -39,6 +38,8 @@ What is `true`?
 Is that `3` a quantity, a retry count, or somebody’s lucky number?
 
 Swap two arguments of different types and the compiler *usually* yells at you (unless one of them is a `null`, or an `int` that happily widens into a `long`). Swap two of the same type, and it says nothing at all, which is much worse. Production will tell you later, probably when you are on vacation.
+
+> Sure, your IDE might show you the parameter names and types. But good luck to your tech lead, who has to review it on Bitbucket, or in VS Code if he is afraid of IntelliJ eating his precious RAM alive.
 
 ## Builders to the Rescue
 

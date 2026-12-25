@@ -5,7 +5,6 @@ authors: [ vulinh64 ]
 tags: [ java, jpa ]
 description: A villain, or anti-villain
 image: ./thumbnails/2026-06-15-how-to-n-plus-one-query.png
-thumbnail: 2026-06-15-how-to-n-plus-one-query.png
 ---
 
 Sometimes, you are asked about the `N + 1` problem. So here we are, finding the answer by going deep down the rabbit hole.
