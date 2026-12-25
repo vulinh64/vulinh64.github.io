@@ -2,7 +2,7 @@
 slug: write-good-code-and-jvm-god-will-bless-you
 title: Write Good Code and JVM God Will Bless You
 authors: [ vulinh64 ]
-tags: [ java ]
+tags: [ java, good coding ]
 description: Focusing on writing good readable code first!
 image: ./thumbnails/2026-12-22-write-good-code-and-jvm-god-will-bless-you.png
 ---

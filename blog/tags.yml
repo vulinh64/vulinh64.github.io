@@ -7,6 +7,11 @@ docker:
   description: "A platform for containerizing and running applications."
   permalink: /docker
 
+'good coding':
+  label: "Good Coding"
+  description: "Writing code that is easy to read, review and maintain."
+  permalink: /good-coding
+
 java:
   label: "Java"
   description: "A versatile, object-oriented programming language for building applications."

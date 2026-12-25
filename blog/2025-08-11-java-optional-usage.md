@@ -2,7 +2,7 @@
 slug: java-optional-usage
 title: The Underrated Power Behind java.util.Optional
 authors: [ vulinh64 ]
-tags: [ java ]
+tags: [ java, good coding ]
 description: Use Optional optionally!
 image: ./thumbnails/2025-08-11-java-optional-usage.png
 ---

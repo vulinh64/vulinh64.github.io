@@ -2,7 +2,7 @@
 slug: null-safe-comparisons
 title: Null-safe Comparisons in Java
 authors: [ vulinh64 ]
-tags: [ java, sorting ]
+tags: [ java, sorting, good coding ]
 description: Compare objects for sorting safely!
 image: ./thumbnails/2025-09-19-null-safe-comparisons.png
 ---
