@@ -238,6 +238,12 @@ h2 {
     border: 0;
 }
 
+/* The details box already has a border */
+details .tabs-container {
+    border: 0;
+    padding: 0;
+}
+
 details {
     color: var(--ifm-font-color-base);
     border: var(--border-very-thin) solid var(--ifm-toc-border-color);

@@ -306,6 +306,14 @@ You can read this article to see how much your performance will degrade with the
 
 :::
 
+:::note[Update, December 2026]
+
+I have since measured this, and "consistently fail" was too strong. On JDK 25, the JVM removes many of the `Optional`s in a chain, though not all of them. A single chain added only a few nanoseconds over null checks in my tests. Also, not every `map` creates a new object: an empty `Optional` is shared.
+
+The numbers, and what value classes change, are in [Optional Is Not Free, But It Is Getting There](./2026-12-25-optional-is-not-free-but-it-is-getting-there.md).
+
+:::
+
 #### When NOT to use `Optional`
 
 * Hot paths where every microsecond counts and you're doing those operations millions of times
