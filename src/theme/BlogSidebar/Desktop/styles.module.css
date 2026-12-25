@@ -72,7 +72,9 @@
 
     /* The article and its table of contents */
     .aside ~ * {
-        transition: transform var(--slide);
+        position: relative;
+        left: 0;
+        transition: left var(--slide);
     }
 
     :global(html[data-recent-posts='hidden']) .panel {
@@ -84,14 +86,12 @@
 
     /*
      * Of 12 columns the list takes 3, the article 7 and the contents 2. Moving left
-     * by half a column centers the article. Percentages are of the element's own width.
+     * by half a column centers the article. Percentages are of the full row.
+     *
+     * Not a transform: it would keep zoomed images underneath their dark backdrop.
      */
-    :global(html[data-recent-posts='hidden']) .aside ~ main {
-        transform: translateX(calc(-100% * 0.5 / 7));
-    }
-
-    :global(html[data-recent-posts='hidden']) .aside ~ :global(.col--2) {
-        transform: translateX(calc(-100% * 0.5 / 2));
+    :global(html[data-recent-posts='hidden']) .aside ~ * {
+        left: calc(-100% * 0.5 / 12);
     }
 }
 
