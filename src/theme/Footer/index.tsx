@@ -9,7 +9,7 @@ const ISSUES_URL = 'https://github.com/vulinh64/vulinh64.github.io/issues';
 /** Site footer. The link columns come from themeConfig.footer in docusaurus.config.js */
 export default function Footer(): ReactNode {
     const {siteConfig: {title, tagline}} = useDocusaurusContext();
-    const {links, copyright} = useThemeConfig().footer as MultiColumnFooter;
+    const {links} = useThemeConfig().footer as MultiColumnFooter;
 
     return (
         <footer className={styles.footer}>
@@ -36,7 +36,6 @@ export default function Footer(): ReactNode {
                 ))}
 
                 <div className={styles.bottom}>
-                    <span>{copyright}</span>
                     <Link href={ISSUES_URL}>Found a mistake? Tell me</Link>
                 </div>
             </div>

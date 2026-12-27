@@ -198,7 +198,6 @@ const config = {
                         ],
                     },
                 ],
-                copyright: `© ${new Date().getFullYear()} Vu Linh Java`,
             },
             prism: {
                 theme: prismThemes.vsLight,

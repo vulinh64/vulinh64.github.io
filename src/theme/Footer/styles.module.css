@@ -54,10 +54,6 @@
 
 .bottom {
     grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.25rem 2rem;
     padding-top: 1.25rem;
     border-top: 0.0625rem solid var(--ifm-toc-border-color);
 }
