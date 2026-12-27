@@ -48,6 +48,17 @@
     font-size: 2rem; /* Weight comes from custom.css, as in the blog */
 }
 
+.latest {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 2rem;
+}
+
+.followUps {
+    display: grid;
+    gap: 1.5rem;
+}
+
 .recent,
 .featured,
 .tools {
@@ -69,6 +80,14 @@
 }
 
 @media (max-width: 996px) {
+    .latest {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .followUps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .featured {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -94,6 +113,7 @@
         padding-top: 2rem;
     }
 
+    .followUps,
     .recent,
     .tools {
         grid-template-columns: minmax(0, 1fr);

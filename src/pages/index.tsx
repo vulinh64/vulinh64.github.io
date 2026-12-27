@@ -12,6 +12,7 @@ import styles from "./index.module.css";
 
 interface HomepagePosts {
     latest: PostSummary | null;
+    followUps: PostSummary[];
     recent: PostSummary[];
     featured: PostSummary[];
 }
@@ -52,7 +53,7 @@ function Intro(): JSX.Element {
 
 export default function Home(): JSX.Element {
     const {siteConfig}: DocusaurusContext = useDocusaurusContext();
-    const {latest, recent, featured} = usePluginData("homepage-posts") as HomepagePosts;
+    const {latest, followUps, recent, featured} = usePluginData("homepage-posts") as HomepagePosts;
 
     return (
         <Layout title={`Hello from ${siteConfig.title}`} description={siteConfig.tagline}>
@@ -61,8 +62,17 @@ export default function Home(): JSX.Element {
 
                 {latest && (
                     <section className={styles.section}>
-                        <Heading as="h2" className={styles.sectionHeading}>Latest post</Heading>
-                        <PostCard post={latest} variant="lead"/>
+                        <Heading as="h2" className={styles.sectionHeading}>Latest posts</Heading>
+                        <div className={styles.latest}>
+                            <PostCard post={latest} variant="lead"/>
+                            {followUps.length > 0 && (
+                                <div className={styles.followUps}>
+                                    {followUps.map((post) => (
+                                        <PostCard key={post.permalink} post={post} variant="compact"/>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
                     </section>
                 )}
 

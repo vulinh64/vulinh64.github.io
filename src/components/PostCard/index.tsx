@@ -16,7 +16,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
 
 interface PostCardProps {
     post: PostSummary;
-    variant?: "lead" | "normal" | "small";
+    variant?: "lead" | "normal" | "small" | "compact";
     headingAs?: "h2" | "h3";
 }
 
@@ -24,6 +24,7 @@ export default function PostCard({post, variant = "normal", headingAs = "h3"}: P
     const {title, description, permalink, date, tags, thumbnail, readingTime} = post;
     const isLead = variant === "lead";
     const isSmall = variant === "small";
+    const isCompact = variant === "compact"; // Artwork, date and title only
 
     return (
         <article className={clsx(styles.card, styles[variant])}>
@@ -39,8 +40,8 @@ export default function PostCard({post, variant = "normal", headingAs = "h3"}: P
                     <Link to={permalink} className={styles.link}>{title}</Link>
                 </Heading>
             </div>
-            <p className={styles.description}>{description}</p>
-            {!isSmall && tags.length > 0 && <TagList tags={tags} className={styles.footer}/>}
+            {!isCompact && <p className={styles.description}>{description}</p>}
+            {!isSmall && !isCompact && tags.length > 0 && <TagList tags={tags} className={styles.footer}/>}
         </article>
     );
 }
