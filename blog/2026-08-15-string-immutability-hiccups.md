@@ -2,7 +2,7 @@
 slug: string-immutability-hiccups
 title: String Immutability Hiccups
 authors: [ vulinh64 ]
-tags: [ java ]
+tags: [ java, string ]
 description: Are you sure what you know about String is correct?
 image: ./thumbnails/2026-08-15-string-immutability-hiccups.png
 ---
