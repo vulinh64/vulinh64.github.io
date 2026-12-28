@@ -1,4 +1,5 @@
 import {
+    ContractDuration,
     DEDUCTION_PER_DEPENDANT,
     EMPTY,
     FormData,
@@ -44,10 +45,10 @@ export const validateRange = (
     return result;
 };
 
-export const validateNonNegative = (value: any): string | null => {
+export const validateNonNegative = (value: any, message: string): string | null => {
     const numValue = parseFloat(String(value));
     if (!isNaN(numValue) && numValue < 0) {
-        return "Hãy nhập số hợp lệ";
+        return message;
     }
     return null;
 };
@@ -55,6 +56,21 @@ export const validateNonNegative = (value: any): string | null => {
 export const normalizeNumber = (value: any, defaultValue: number = 0, parser: (v: string) => number = parseFloat): number => {
     const parsed = parser(String(value));
     return isNaN(parsed) ? defaultValue : Math.max(0, parsed);
+};
+
+// Share of the insurance base deducted, by contract length.
+// Under 1 month: none. 1 to under 3 months: social and health, unemployment only from 2026.
+export const insuranceRate = (duration: ContractDuration, isNewTaxPeriod: boolean): number => {
+    const {social, health, unemployment} = INSURANCE_RATES;
+
+    switch (duration) {
+        case "under1Month":
+            return 0;
+        case "oneToThreeMonths":
+            return social + health + (isNewTaxPeriod ? unemployment : 0);
+        default:
+            return social + health + unemployment;
+    }
 };
 
 // Tax calculation function
@@ -65,7 +81,8 @@ export const calculateVietnamTax = (
     isProbation: boolean = false,
     probationPercentage: number = 100,
     isNewTaxPeriod: boolean = true,
-    otherDeduction: number = 0): TaxCalculationResult => {
+    otherDeduction: number = 0,
+    contractDuration: ContractDuration = "threeMonthsOrMore"): TaxCalculationResult => {
     // Validation: Check if baseSalary meets minimum requirement (skip for probation)
     if (!isProbation && baseSalary < MINIMUM_BASIC_SALARY) {
         throw new Error(`Base salary must be at least ${MINIMUM_BASIC_SALARY.toLocaleString()} VND`);
@@ -107,7 +124,7 @@ export const calculateVietnamTax = (
         };
     }
 
-    const insuranceAmount: number = cappedBaseSalary * (INSURANCE_RATES.social + INSURANCE_RATES.health + INSURANCE_RATES.unemployment);
+    const insuranceAmount: number = cappedBaseSalary * insuranceRate(contractDuration, isNewTaxPeriod);
 
     // @ts-ignore
     const dependantDeduction: number = numberOfDependants * DEDUCTION_PER_DEPENDANT[isNewTaxPeriod];
@@ -195,6 +212,7 @@ export const getInitialState = () => {
         probationPercentage: url.probationPercentage ?? MINIMUM_PROBATION_PERCENTAGE,
         isNewTaxPeriod: url.isNewTaxPeriod ?? (new Date().getFullYear() >= 2026),
         otherDeduction: url.otherDeduction ?? 0,
+        contractDuration: url.contractDuration ?? "threeMonthsOrMore",
     };
 
     return {formData, isVnLocale, hasUrlParams: Object.keys(url).length > 0};
@@ -209,6 +227,7 @@ const readUrlParams = (): {
     isNewTaxPeriod?: boolean;
     probationPercentage?: number;
     isVnLocale?: boolean;
+    contractDuration?: ContractDuration;
 } => {
     if (typeof window === "undefined") return {};
     const params = new URLSearchParams(window.location.search);
@@ -259,6 +278,14 @@ const readUrlParams = (): {
 
         if (!isNaN(v)) {
             result.probationPercentage = v;
+        }
+    }
+
+    if (params.has("contractDuration")) {
+        const v = params.get("contractDuration");
+
+        if (v === "under1Month" || v === "oneToThreeMonths" || v === "threeMonthsOrMore") {
+            result.contractDuration = v;
         }
     }
 

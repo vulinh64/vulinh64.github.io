@@ -54,7 +54,7 @@ export const DEDUCTION_PER_DEPENDANT = {
 
 export const PROBATION_TAX_RATE = 0.1;
 export const MINIMUM_BASIC_SALARY = 3700000;
-export const MAXIMUM_BASIC_SALARY = 46800000;
+export const MAXIMUM_BASIC_SALARY = 50600000;
 export const MINIMUM_PROBATION_PERCENTAGE = 85;
 export const MAXIMUM_PROBATION_PERCENTAGE = 100;
 export const LOWEST_PROBATION_SALARY_TO_BE_TAXED = 2000000;
@@ -125,6 +125,8 @@ export const TAX_LEVELS: Record<boolean, TaxLevel> = {
     ]
 };
 
+export type ContractDuration = "under1Month" | "oneToThreeMonths" | "threeMonthsOrMore";
+
 export interface FormData {
     basicSalary: number;
     grossSalary: number;
@@ -133,6 +135,7 @@ export interface FormData {
     probationPercentage: number;
     isNewTaxPeriod: boolean;
     otherDeduction: number;
+    contractDuration: ContractDuration;
 }
 
 export interface Errors {

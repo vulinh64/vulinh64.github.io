@@ -78,9 +78,9 @@ Tham khảo: [Nghị định 293/2025/NĐ-CP](https://thuvienphapluat.vn/phap-lu
 | Vùng III |         4.140.000         |        20.000        |    VNĐ |
 | Vùng IV  |         3.700.000         |        17.800        |    VNĐ |
 
-Như vậy, để đơn giản, thì công cụ tính thuế TNCN sẽ mặc định mức lương cơ bản đóng bảo hiểm **không được thấp hơn** mức cơ sở là **3.450.000** VNĐ.
+Như vậy, để đơn giản, thì công cụ tính thuế TNCN sẽ mặc định mức lương cơ bản đóng bảo hiểm **không được thấp hơn** **3.700.000** VNĐ (mức lương tối thiểu vùng IV, áp dụng từ 01/01/2026).
 
-Theo [quy định](https://thuvienphapluat.vn/phap-luat/ho-tro-phap-luat/cach-tinh-muc-luong-dong-bhxh-tu-01-7-2024-khi-tang-luong-toi-thieu-vung-cong-thuc-tinh-luong-dong--163276.html) thì từ **01/07/2024**, mức đóng BH tối đa sẽ là **46.800.000 VNĐ**.
+Theo [quy định](https://thuvienphapluat.vn/phap-luat/ho-tro-phap-luat/cach-tinh-muc-luong-dong-bhxh-tu-01-7-2024-khi-tang-luong-toi-thieu-vung-cong-thuc-tinh-luong-dong--163276.html) thì từ **01/07/2026**, mức đóng BH tối đa là **50.600.000 VNĐ** (20 lần mức lương cơ sở **2.530.000 VNĐ**, theo Nghị định 161/2026/NĐ-CP). Mức này trước đó là 46.800.000 VNĐ (từ 01/07/2024).
 
 ## Giảm Trừ Gia Cảnh
 

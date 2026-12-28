@@ -1,7 +1,9 @@
 import React, {ChangeEvent, JSX, useEffect, useRef, useState} from "react";
 import clsx from "clsx";
 import styles from "./TaxCalculator.module.css";
+import Head from "@docusaurus/Head";
 import Link from "@docusaurus/Link";
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import {
     calculateVietnamTax, formatNumber,
     getInitialState,
@@ -11,7 +13,9 @@ import {
     validateRange,
     validateRequiredNumber
 } from "./TaxUtils";
+import {TEXTS} from "./TaxTexts";
 import {
+    ContractDuration,
     EMPTY,
     Errors,
     FormData,
@@ -29,6 +33,9 @@ import {
 function inputTopBottom() {
     return clsx(styles.input, "margin-bottom--xs", "margin-bottom--xs");
 }
+
+// Labels say which insurance applies; see insuranceRate in TaxUtils
+const CONTRACT_VALUES: ContractDuration[] = ["under1Month", "oneToThreeMonths", "threeMonthsOrMore"];
 
 const EXIT_DURATION = 450;
 const ENTER_DURATION = 500;
@@ -66,7 +73,10 @@ export default function TaxCalculator(): JSX.Element {
 
     const locale = useVietnameseLocale
         ? "vi-VN"
-        : undefined;
+        : "en-US";
+
+    const t = TEXTS[useVietnameseLocale ? "vi" : "en"];
+    const {siteConfig} = useDocusaurusContext();
 
     // Formatted display values
     const [displayValues, setDisplayValues] = useState({
@@ -81,6 +91,8 @@ export default function TaxCalculator(): JSX.Element {
 
         if (type === "checkbox") {
             setFormData((prev) => ({...prev, [name]: checked}));
+        } else if (name === "contractDuration") {
+            setFormData((prev) => ({...prev, [name]: value as ContractDuration}));
         } else if (type === "radio") {
             setFormData((prev) => ({...prev, [name]: value === "true"}));
         } else if (name === "basicSalary" || name === "grossSalary" || name === "otherDeduction") {
@@ -109,7 +121,7 @@ export default function TaxCalculator(): JSX.Element {
         const newErrors: Errors = {};
         const newWarnings: Warnings = {};
 
-        const basicSalaryError = validateRequiredNumber(formData.basicSalary, "basicSalary");
+        const basicSalaryError = validateRequiredNumber(formData.basicSalary, t.invalidNumber);
 
         if (basicSalaryError) {
             newErrors.basicSalary = basicSalaryError;
@@ -118,8 +130,8 @@ export default function TaxCalculator(): JSX.Element {
                 parseFloat(String(formData.basicSalary)),
                 MINIMUM_BASIC_SALARY,
                 MAXIMUM_BASIC_SALARY,
-                `Lương đóng BHXH không được thấp hơn ${MINIMUM_BASIC_SALARY.toLocaleString(locale)} VNĐ`,
-                `Mức lương đóng BH tối đa là ${MAXIMUM_BASIC_SALARY.toLocaleString(locale)} VNĐ`
+                t.basicBelowMinimum(MINIMUM_BASIC_SALARY.toLocaleString(locale)),
+                t.basicAboveMaximum(MAXIMUM_BASIC_SALARY.toLocaleString(locale))
             );
             if (rangeValidation.error) {
                 newErrors.basicSalary = rangeValidation.error;
@@ -130,35 +142,35 @@ export default function TaxCalculator(): JSX.Element {
             }
         }
 
-        const grossSalaryError = validateRequiredNumber(formData.grossSalary, "grossSalary");
+        const grossSalaryError = validateRequiredNumber(formData.grossSalary, t.invalidNumber);
         if (grossSalaryError) {
             newErrors.grossSalary = grossSalaryError;
         } else if (!formData.onProbation && parseFloat(String(formData.grossSalary)) < parseFloat(String(formData.basicSalary))) {
-            newErrors.grossSalary = "Tổng thu nhập trước thuế phải lớn hơn lương đóng BH";
+            newErrors.grossSalary = t.grossBelowInsuranceBase;
         } else if (formData.onProbation && parseFloat(String(formData.grossSalary)) < LOWEST_PROBATION_SALARY_TO_BE_TAXED) {
-            newWarnings.grossSalary = `Thử việc dưới 3 tháng có mức lương thấp hơn ${LOWEST_PROBATION_SALARY_TO_BE_TAXED.toLocaleString(locale)} VNĐ không bị khấu trừ thuế`;
+            newWarnings.grossSalary = t.probationUntaxed(LOWEST_PROBATION_SALARY_TO_BE_TAXED.toLocaleString(locale));
         }
 
-        const dependantsError = validateNonNegative(formData.dependants);
+        const dependantsError = validateNonNegative(formData.dependants, t.dependantsNegative);
 
         if (dependantsError) {
-            newErrors.dependants = "Số người phụ thuộc không được nhỏ hơn 0";
+            newErrors.dependants = dependantsError;
         }
 
         if (formData.onProbation) {
-            const probationError = validateRequiredNumber(formData.probationPercentage, "probationPercentage");
+            const probationError = validateRequiredNumber(formData.probationPercentage, t.invalidNumber);
 
             if (probationError) {
                 newErrors.probationPercentage = probationError;
             } else {
                 const percentage = parseInt(String(formData.probationPercentage));
                 if (percentage < MINIMUM_PROBATION_PERCENTAGE || percentage > MAXIMUM_PROBATION_PERCENTAGE) {
-                    newErrors.probationPercentage = `Mức % lương thử việc là từ ${MINIMUM_PROBATION_PERCENTAGE}% đến ${MAXIMUM_PROBATION_PERCENTAGE}%`;
+                    newErrors.probationPercentage = t.probationRange(MINIMUM_PROBATION_PERCENTAGE, MAXIMUM_PROBATION_PERCENTAGE);
                 }
             }
         }
 
-        const otherDeductionError = validateNonNegative(formData.otherDeduction);
+        const otherDeductionError = validateNonNegative(formData.otherDeduction, t.invalidNumber);
 
         if (otherDeductionError) {
             newErrors.otherDeduction = otherDeductionError;
@@ -179,7 +191,8 @@ export default function TaxCalculator(): JSX.Element {
                     ? parseFloat(String(formData.probationPercentage))
                     : MAXIMUM_PROBATION_PERCENTAGE,
                 formData.isNewTaxPeriod,
-                normalizeNumber(formData.otherDeduction)
+                normalizeNumber(formData.otherDeduction),
+                formData.contractDuration
             ));
         } else if (autoCalculate && !isValid) {
             setResult(null);
@@ -190,7 +203,7 @@ export default function TaxCalculator(): JSX.Element {
 
     useEffect(() => {
         validateAndCalculate(true);
-    }, [formData.onProbation, formData.isNewTaxPeriod, locale]);
+    }, [formData.onProbation, formData.isNewTaxPeriod, formData.contractDuration, locale]);
 
     // Sequence: exit old fields → swap display → enter new fields
     useEffect(() => {
@@ -255,6 +268,7 @@ export default function TaxCalculator(): JSX.Element {
             params.set("otherDeduction", String(formData.otherDeduction));
             params.set("dependants", String(formData.dependants));
             params.set("isPost2026", String(formData.isNewTaxPeriod));
+            params.set("contractDuration", formData.contractDuration);
         }
 
         window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
@@ -278,7 +292,8 @@ export default function TaxCalculator(): JSX.Element {
                     ? parseFloat(String(formData.probationPercentage))
                     : MAXIMUM_PROBATION_PERCENTAGE,
                 formData.isNewTaxPeriod,
-                normalizeNumber(formData.otherDeduction)
+                normalizeNumber(formData.otherDeduction),
+                formData.contractDuration
             ));
 
             setHasCalculated(true);
@@ -287,7 +302,12 @@ export default function TaxCalculator(): JSX.Element {
 
     return (
         <div className={clsx(styles.container, "margin-top--xl", "margin-bottom--xl")}>
-            <h1 className={clsx(styles.textCenter, "margin-bottom--lg")}>Tính thuế TNCN</h1>
+            {/* Tab title follows the flag toggle; it overrides the page's default title */}
+            <Head>
+                <title>{`${t.title} | ${siteConfig.title}`}</title>
+            </Head>
+
+            <h1 className={clsx(styles.textCenter, "margin-bottom--lg")}>{t.title}</h1>
 
             <form onSubmit={handleSubmit} className={styles.form}>
                 <div className={clsx(styles.toggleRow, "margin-bottom--md")}>
@@ -301,21 +321,23 @@ export default function TaxCalculator(): JSX.Element {
                             />
                             <span className={styles.slider}></span>
                         </label>
-                        Đang thử việc
+                        {t.onProbation}
                     </label>
 
                     <label className={styles.toggleLabel}>
+                        <span className={clsx(styles.flag, useVietnameseLocale && styles.flagInactive)}>🇺🇸</span>
                         <label className={styles.toggleSwitch}>
                             <input
                                 type="checkbox"
                                 checked={useVietnameseLocale}
+                                aria-label={t.localeToggle}
                                 onChange={(e: {
                                     target: { checked: boolean | ((prevState: boolean) => boolean); };
                                 }) => setUseVietnameseLocale(e.target.checked)}
                             />
                             <span className={styles.slider}></span>
                         </label>
-                        🇻🇳
+                        <span className={clsx(styles.flag, !useVietnameseLocale && styles.flagInactive)}>🇻🇳</span>
                     </label>
                 </div>
 
@@ -327,7 +349,7 @@ export default function TaxCalculator(): JSX.Element {
                             warnings.grossSalary && styles.borderYellow
                         )}
                     >
-                        <legend className={styles.legend}>Tổng thu nhập trước thuế</legend>
+                        <legend className={styles.legend}>{t.grossSalary}</legend>
                         <input
                             type="text"
                             name="grossSalary"
@@ -353,6 +375,27 @@ export default function TaxCalculator(): JSX.Element {
                                 ? styles.fieldGroupEnter
                                 : undefined
                     )}>
+                        <div className={clsx(styles.inputWrapper, "margin-bottom--lg")}>
+                            <fieldset className={styles.formGroup}>
+                                <legend className={styles.legend}>{t.contractType}</legend>
+                                <div className={clsx(styles.radioWrapper, styles.radioStacked)}>
+                                    {CONTRACT_VALUES.map((value) => (
+                                        <label key={value} className={styles.radioLabel}>
+                                            <input
+                                                type="radio"
+                                                name="contractDuration"
+                                                value={value}
+                                                checked={formData.contractDuration === value}
+                                                onChange={handleInputChange}
+                                                className={styles.radio}
+                                            />
+                                            {t.contractOptions[value]}
+                                        </label>
+                                    ))}
+                                </div>
+                            </fieldset>
+                        </div>
+
                         <div className={styles.inputWrapper}>
                             <fieldset
                                 className={clsx(
@@ -361,7 +404,7 @@ export default function TaxCalculator(): JSX.Element {
                                     warnings.basicSalary && styles.borderYellow
                                 )}
                             >
-                                <legend className={styles.legend}>Mức lương đóng BH</legend>
+                                <legend className={styles.legend}>{t.basicSalary}</legend>
                                 <input
                                     type="text"
                                     name="basicSalary"
@@ -385,7 +428,7 @@ export default function TaxCalculator(): JSX.Element {
                                     errors.otherDeduction && styles.borderRed
                                 )}
                             >
-                                <legend className={clsx(styles.legend, styles.legendGreen)}>Phụ cấp không tính thuế</legend>
+                                <legend className={clsx(styles.legend, styles.legendGreen)}>{t.otherDeduction}</legend>
                                 <input
                                     type="text"
                                     name="otherDeduction"
@@ -406,7 +449,7 @@ export default function TaxCalculator(): JSX.Element {
                                     errors.dependants && styles.borderRed
                                 )}
                             >
-                                <legend className={styles.legend}>Số người phụ thuộc</legend>
+                                <legend className={styles.legend}>{t.dependants}</legend>
                                 <input
                                     type="number"
                                     name="dependants"
@@ -422,7 +465,7 @@ export default function TaxCalculator(): JSX.Element {
 
                         <div className={clsx(styles.inputWrapper, "margin-top--md", "margin-bottom--md")}>
                             <fieldset className={styles.formGroup}>
-                                <legend className={styles.legend}>Kỳ tính thuế</legend>
+                                <legend className={styles.legend}>{t.taxYear}</legend>
                                 <div className={styles.radioWrapper}>
                                     <label className={styles.radioLabel}>
                                         <input
@@ -433,7 +476,7 @@ export default function TaxCalculator(): JSX.Element {
                                             onChange={handleInputChange}
                                             className={styles.radio}
                                         />
-                                        Trước 2026
+                                        {t.before2026}
                                     </label>
                                     <label className={styles.radioLabel}>
                                         <input
@@ -444,7 +487,7 @@ export default function TaxCalculator(): JSX.Element {
                                             onChange={handleInputChange}
                                             className={styles.radio}
                                         />
-                                        Từ 2026
+                                        {t.from2026}
                                     </label>
                                 </div>
                             </fieldset>
@@ -469,7 +512,7 @@ export default function TaxCalculator(): JSX.Element {
                                 )}
                             >
                                 <legend className={styles.legend}>
-                                    % mức lương cơ bản (85-100)
+                                    {t.probationPercentage}
                                 </legend>
                                 <input
                                     type="number"
@@ -492,7 +535,7 @@ export default function TaxCalculator(): JSX.Element {
                     type="submit"
                     className="button button--outline button--primary button--lg button--block margin-bottom--lg margin-top--lg"
                 >
-                    Tính thuế TNCN
+                    {t.calculate}
                 </button>
 
                 {result && (
@@ -501,32 +544,32 @@ export default function TaxCalculator(): JSX.Element {
                         open
                     >
                         <summary className={styles.resultSummary}>
-                            Kết quả
+                            {t.result}
                         </summary>
 
                         {!result.isProbation && (
                             <div className={styles.resultItem}>
-                                <span>Lương đóng BH:</span>
+                                <span>{t.resultInsuranceBase}</span>
                                 <span className={styles.resultValue}>
                                     {result.cappedBaseSalary && !isNaN(result.cappedBaseSalary)
-                                        ? `${Number(result.cappedBaseSalary).toLocaleString(locale)} đ`
+                                        ? `${Number(result.cappedBaseSalary).toLocaleString(locale)} ${t.currency}`
                                         : "N/A"}
                                 </span>
                             </div>
                         )}
 
                         <div className={styles.resultItem}>
-                            <span>Lương trước thuế:</span>
+                            <span>{t.resultGross}</span>
                             <span className={styles.resultValue}>
                                 {result.grossSalary && !isNaN(Number(result.grossSalary))
-                                    ? `${Number(result.grossSalary).toLocaleString(locale)} đ`
+                                    ? `${Number(result.grossSalary).toLocaleString(locale)} ${t.currency}`
                                     : "N/A"}
                             </span>
                         </div>
 
                         {!result.isProbation && (
                             <div className={styles.resultItem}>
-                                <span>Số người phụ thuộc:</span>
+                                <span>{t.resultDependants}</span>
                                 <span className={styles.resultValue}>
                                     {Number(result.dependants).toLocaleString(locale)}
                                 </span>
@@ -536,15 +579,15 @@ export default function TaxCalculator(): JSX.Element {
                         {result.isProbation && (
                             <>
                                 <div className={styles.resultItem}>
-                                    <span>% mức lương thử việc:</span>
+                                    <span>{t.resultProbationPercentage}</span>
                                     <span className={styles.resultValue}>
                                         {`${result.probation.probationPercentage}%`}
                                     </span>
                                 </div>
                                 <div className={styles.resultItem}>
-                                    <span>Lương thử việc:</span>
+                                    <span>{t.resultProbationSalary}</span>
                                     <span className={styles.resultValue}>
-                                        {`${result.probation.probationSalary.toLocaleString(locale)} đ`}
+                                        {`${result.probation.probationSalary.toLocaleString(locale)} ${t.currency}`}
                                     </span>
                                 </div>
                             </>
@@ -554,24 +597,24 @@ export default function TaxCalculator(): JSX.Element {
 
                         {!result.isProbation && result.nonProbation && (
                             <div className={styles.resultItem}>
-                                <span>Tổng đóng BH:</span>
+                                <span>{t.resultTotalInsurance}</span>
                                 <span className={styles.resultValue}>
-                                    {`${result.nonProbation.insuranceAmount.toLocaleString(locale)} đ`}
+                                    {`${result.nonProbation.insuranceAmount.toLocaleString(locale)} ${t.currency}`}
                                 </span>
                             </div>
                         )}
 
                         <div className={styles.resultItem}>
-                            <span>Thuế phải nộp:</span>
+                            <span>{t.resultTax}</span>
                             <span className={styles.resultValue}>
-                                {`${result.taxedAmount.toLocaleString(locale)} đ`}
+                                {`${result.taxedAmount.toLocaleString(locale)} ${t.currency}`}
                             </span>
                         </div>
 
                         <div className={styles.resultItem}>
-                            <span>Thực lãnh:</span>
+                            <span>{t.resultNet}</span>
                             <span className={styles.netSalary}>
-                                {`${result.netSalary.toLocaleString(locale)} đ`}
+                                {`${result.netSalary.toLocaleString(locale)} ${t.currency}`}
                             </span>
                         </div>
                     </details>
@@ -580,13 +623,13 @@ export default function TaxCalculator(): JSX.Element {
                 <ul>
                     <li>
                         <Link to="/vietnam-tax-calculation">
-                            Tham khảo cách tính thuế TNCN tại đây
+                            {t.guideLink}
                         </Link>
                     </li>
 
                     <li>
                         <Link href="https://www.meinvoice.vn/tin-tuc/41039/cac-khoan-thu-nhap-khong-chiu-thue-tncn/">
-                            Tham khảo danh mục phụ cấp không tính thuế TNCN
+                            {t.allowanceLink}
                         </Link>
                     </li>
                 </ul>

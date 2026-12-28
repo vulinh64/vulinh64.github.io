@@ -35,6 +35,50 @@
     line-height: 1.5;
 }
 
+.toolbox {
+    margin-top: 1rem;
+}
+
+.toolboxHeading {
+    margin: 0 0 0.5rem;
+    padding: 0;
+    border: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #b0b3b8;
+}
+
+.toolList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.toolChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border: 0.0625rem solid var(--ifm-toc-border-color);
+    border-radius: 0.5rem;
+    background-color: var(--ifm-background-surface-color);
+    color: var(--ifm-font-color-base);
+    line-height: 1.5;
+}
+
+.toolChip:hover {
+    border-color: var(--ifm-color-primary);
+    color: var(--ifm-color-primary);
+    text-decoration: none;
+}
+
+.toolChip:focus-visible {
+    outline: 0.125rem solid var(--ifm-color-primary);
+    outline-offset: 0.125rem;
+}
+
 .section {
     margin-top: 2.5rem;
     padding-top: 2.5rem;
@@ -60,14 +104,12 @@
 }
 
 .recent,
-.featured,
-.tools {
+.featured {
     display: grid;
     gap: 1.5rem;
 }
 
-.recent,
-.tools {
+.recent {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -114,8 +156,7 @@
     }
 
     .followUps,
-    .recent,
-    .tools {
+    .recent {
         grid-template-columns: minmax(0, 1fr);
     }
 

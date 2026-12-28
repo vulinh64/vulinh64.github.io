@@ -6,7 +6,7 @@ import {usePluginData} from "@docusaurus/useGlobalData";
 import Heading from "@theme/Heading";
 import Layout from "@theme/Layout";
 import PostCard from "../components/PostCard";
-import ToolCard, {Tool} from "../components/ToolCard";
+import type {Tool} from "../components/ToolCard";
 import {PostSummary} from "../components/commons/utils";
 import styles from "./index.module.css";
 
@@ -45,7 +45,18 @@ function Intro(): JSX.Element {
                 <p className={styles.profiles}>
                     <Link href="https://github.com/vulinh64">GitHub</Link>
                     <Link href="https://linkedin.com/in/vulinh64">LinkedIn</Link>
+                    <Link href="https://story.vulinhjava.io.vn">The Stories I Wrote</Link>
                 </p>
+                <section className={styles.toolbox} aria-label="Tools">
+                    <Heading as="h2" className={styles.toolboxHeading}>Tools</Heading>
+                    <div className={styles.toolList}>
+                        {TOOLS.map((tool) => (
+                            <Link key={tool.to} to={tool.to} className={styles.toolChip} lang={tool.lang}>
+                                <span aria-hidden="true">🔨🪛</span> {tool.name}
+                            </Link>
+                        ))}
+                    </div>
+                </section>
             </div>
         </header>
     );
@@ -86,13 +97,6 @@ export default function Home(): JSX.Element {
                         </div>
                     </section>
                 )}
-
-                <section className={styles.section}>
-                    <Heading as="h2" className={styles.sectionHeading}>Tools</Heading>
-                    <div className={styles.tools}>
-                        {TOOLS.map((tool) => <ToolCard key={tool.to} {...tool}/>)}
-                    </div>
-                </section>
 
                 {recent.length > 0 && (
                     <section className={styles.section}>

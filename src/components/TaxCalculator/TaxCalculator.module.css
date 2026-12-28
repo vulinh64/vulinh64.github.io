@@ -104,6 +104,25 @@
     width: 50%;
 }
 
+/* One option per line, for the contract options with long labels */
+.radioStacked {
+    flex-direction: column;
+    gap: 0.35em;
+}
+
+.radioStacked .radioLabel {
+    width: auto;
+}
+
+/* Locale flags: the side that is not selected is faded */
+.flag {
+    transition: opacity 0.2s;
+}
+
+.flagInactive {
+    opacity: 0.35;
+}
+
 .radio {
     -webkit-appearance: none;
     appearance: none;
