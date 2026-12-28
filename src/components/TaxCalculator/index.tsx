@@ -89,6 +89,9 @@ export default function TaxCalculator(): JSX.Element {
     const handleInputChange = (e: ChangeEvent<HTMLInputElement>): void => {
         const {name, value, type, checked} = e.target;
 
+        // From the first change on, the URL follows the form
+        setUrlActive(true);
+
         if (type === "checkbox") {
             setFormData((prev) => ({...prev, [name]: checked}));
         } else if (name === "contractDuration") {
@@ -260,6 +263,7 @@ export default function TaxCalculator(): JSX.Element {
         params.set("grossSalary", String(formData.grossSalary));
         params.set("onProbation", String(formData.onProbation));
         params.set("isVnLocale", String(useVietnameseLocale));
+        params.set("isNewTaxPeriod", String(formData.isNewTaxPeriod));
 
         if (formData.onProbation) {
             params.set("probationPercentage", String(formData.probationPercentage));
@@ -267,7 +271,6 @@ export default function TaxCalculator(): JSX.Element {
             params.set("basicSalary", String(formData.basicSalary));
             params.set("otherDeduction", String(formData.otherDeduction));
             params.set("dependants", String(formData.dependants));
-            params.set("isPost2026", String(formData.isNewTaxPeriod));
             params.set("contractDuration", formData.contractDuration);
         }
 
@@ -333,7 +336,10 @@ export default function TaxCalculator(): JSX.Element {
                                 aria-label={t.localeToggle}
                                 onChange={(e: {
                                     target: { checked: boolean | ((prevState: boolean) => boolean); };
-                                }) => setUseVietnameseLocale(e.target.checked)}
+                                }) => {
+                                    setUrlActive(true);
+                                    setUseVietnameseLocale(e.target.checked);
+                                }}
                             />
                             <span className={styles.slider}></span>
                         </label>

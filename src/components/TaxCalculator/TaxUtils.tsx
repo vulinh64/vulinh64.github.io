@@ -218,7 +218,7 @@ export const getInitialState = () => {
     return {formData, isVnLocale, hasUrlParams: Object.keys(url).length > 0};
 };
 
-const readUrlParams = (): {
+type UrlParams = {
     basicSalary?: number;
     grossSalary?: number;
     otherDeduction?: number;
@@ -228,70 +228,53 @@ const readUrlParams = (): {
     probationPercentage?: number;
     isVnLocale?: boolean;
     contractDuration?: ContractDuration;
-} => {
+};
+
+const CONTRACT_DURATIONS: ContractDuration[] = ["under1Month", "oneToThreeMonths", "threeMonthsOrMore"];
+
+// Whole number >= 0. Separators (, . space) are ignored, so 15,500,000 reads as 15500000.
+// Anything else (negative, empty, not a number) is ignored and the default is used.
+const readWholeNumber = (params: URLSearchParams, name: string): number | undefined => {
+    const raw = params.get(name);
+
+    if (raw === null || raw.trim().startsWith("-")) {
+        return undefined;
+    }
+
+    const digits = raw.replace(/[^\d]/g, "");
+
+    return digits === "" ? undefined : parseInt(digits, 10);
+};
+
+const readBoolean = (params: URLSearchParams, name: string): boolean | undefined => {
+    const raw = params.get(name);
+
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+
+    return undefined;
+};
+
+const readUrlParams = (): UrlParams => {
     if (typeof window === "undefined") return {};
+
     const params = new URLSearchParams(window.location.search);
-    const result: { [key: string]: any } = {};
 
-    if (params.has("grossSalary")) {
-        const v = parseInt(params.get("grossSalary")!, 10);
+    const result: UrlParams = {
+        grossSalary: readWholeNumber(params, "grossSalary"),
+        basicSalary: readWholeNumber(params, "basicSalary"),
+        otherDeduction: readWholeNumber(params, "otherDeduction"),
+        dependants: readWholeNumber(params, "dependants"),
+        onProbation: readBoolean(params, "onProbation"),
+        // isPost2026 is the old name, still read so existing links keep working
+        isNewTaxPeriod: readBoolean(params, "isNewTaxPeriod") ?? readBoolean(params, "isPost2026"),
+        probationPercentage: readWholeNumber(params, "probationPercentage"),
+        isVnLocale: readBoolean(params, "isVnLocale"),
+        contractDuration: CONTRACT_DURATIONS.find((v) => v === params.get("contractDuration")),
+    };
 
-        if (!isNaN(v) && v >= 0) {
-            result.grossSalary = v;
-        }
-    }
-
-    if (params.has("basicSalary")) {
-        const v = parseInt(params.get("basicSalary")!, 10);
-
-        if (!isNaN(v) && v >= 0) {
-            result.basicSalary = v;
-        }
-    }
-
-    if (params.has("otherDeduction")) {
-        const v = parseInt(params.get("otherDeduction")!, 10);
-
-        if (!isNaN(v) && v >= 0) {
-            result.otherDeduction = v;
-        }
-    }
-
-    if (params.has("dependants")) {
-        const v = parseInt(params.get("dependants")!, 10);
-
-        if (!isNaN(v) && v >= 0) {
-            result.dependants = v;
-        }
-    }
-
-    if (params.has("onProbation")) {
-        result.onProbation = params.get("onProbation") === "true";
-    }
-
-    if (params.has("isPost2026")) {
-        result.isNewTaxPeriod = params.get("isPost2026") === "true";
-    }
-
-    if (params.has("probationPercentage")) {
-        const v = parseInt(params.get("probationPercentage")!, 10);
-
-        if (!isNaN(v)) {
-            result.probationPercentage = v;
-        }
-    }
-
-    if (params.has("contractDuration")) {
-        const v = params.get("contractDuration");
-
-        if (v === "under1Month" || v === "oneToThreeMonths" || v === "threeMonthsOrMore") {
-            result.contractDuration = v;
-        }
-    }
-
-    if (params.has("isVnLocale")) {
-        result.isVnLocale = params.get("isVnLocale") !== "false";
-    }
-
-    return result;
+    // Keep only the parameters that were given, so hasUrlParams means "some valid parameter"
+    return Object.fromEntries(
+        Object.entries(result).filter(([, value]) => value !== undefined)
+    ) as UrlParams;
 };
